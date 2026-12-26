@@ -35,7 +35,7 @@ defineProps({
                   {{ project.role }}
                 </span>
               </div>
-              <h3 class="font-script font-normal [font-synthesis-weight:none] text-[clamp(1.75rem,3vw,2.4rem)] tracking-[-0.03em] leading-[1.05] text-[var(--theme-white)]">
+              <h3 class="font-display font-medium text-[clamp(1.75rem,3vw,2.4rem)] tracking-[-0.04em] leading-[0.98] text-[var(--theme-white)]">
                 {{ project.name }}
               </h3>
               <div class="bh-atom font-secondary text-[11px] text-[var(--theme-label)] mt-2">

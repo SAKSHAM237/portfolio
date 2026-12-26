@@ -61,7 +61,7 @@ onUnmounted(() => {
           </div>
 
           <h1
-            class="hero-reveal font-display font-medium text-[clamp(3.3rem,10.2vw,7.6rem)] leading-[0.89] tracking-[-0.048em] text-[var(--theme-white)]"
+            class="hero-reveal font-script font-normal uppercase [font-synthesis-weight:none] text-[clamp(3.1rem,8.8vw,6.8rem)] leading-[1.14] tracking-[0.025em] text-[var(--theme-white)]"
           >
             <span class="block bh-atom">{{ hero.titleLine1 }}</span>
             <span class="block bh-atom text-[var(--theme-accent)]">{{ hero.titleLine2 }}</span>
