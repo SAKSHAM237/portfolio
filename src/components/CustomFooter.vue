@@ -41,7 +41,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <footer id="contact" class="relative border-t border-[#8ea896]/[0.07] bg-[#060907]/72">
+  <footer id="contact" class="relative border-t border-[#8ea896]/[0.07] bg-black/80">
     <div class="section-shell py-20 custom-tab:py-24">
       <div class="grid grid-cols-1 custom-desktop:grid-cols-12 gap-10 items-end pb-14 border-b border-[#8ea896]/[0.07]">
         <div class="custom-desktop:col-span-8">

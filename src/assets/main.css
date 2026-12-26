@@ -5,9 +5,9 @@
 @custom-variant custom-touchable (@media (hover: none) and (pointer: coarse));
 
 @theme {
-  --color-black: #060907;
-  --color-surface: #0c120e;
-  --color-surface-elevated: #111914;
+  --color-black: #000000;
+  --color-surface: #050706;
+  --color-surface-elevated: #0a0f0c;
   --color-white: #edf1ed;
   --color-muted: #a6b4aa;
   --color-algae: #8ea896;
@@ -26,16 +26,20 @@
 
   html {
     --webgl-hold: 0;
-    background-color: rgb(
-      calc(10 * (1 - var(--webgl-hold)))
-      calc(15 * (1 - var(--webgl-hold)))
-      calc(12 * (1 - var(--webgl-hold)))
-    );
+    background-color: #000000;
     background-image:
-      linear-gradient(rgb(6 9 7 / var(--webgl-hold)), rgb(6 9 7 / var(--webgl-hold))),
-      radial-gradient(circle at 20% 10%, #152019 0%, #0b110d 45%, #070a08 100%);
+      linear-gradient(rgb(0 0 0 / var(--webgl-hold)), rgb(0 0 0 / var(--webgl-hold))),
+      radial-gradient(circle at 20% 10%, #090e0a 0%, #030403 38%, #000000 100%);
     color-scheme: dark;
     scroll-behavior: auto;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    html,
+    body,
+    * {
+      cursor: none !important;
+    }
   }
 
   body {
@@ -170,7 +174,7 @@ button:focus-visible {
 /* Keep NO z-index and NO backdrop-filter on .card-panel so child buttons escape above the z-9000 black hole! */
 .card-panel {
   position: relative;
-  background: linear-gradient(180deg, rgba(14, 21, 16, 0.48) 0%, rgba(8, 12, 9, 0.24) 100%);
+  background: linear-gradient(180deg, rgba(6, 9, 7, 0.52) 0%, rgba(0, 0, 0, 0.68) 100%);
   border: 1px solid rgba(142, 168, 150, 0.07);
   border-radius: 10px;
   transition: border-color 0.25s ease, background 0.25s ease;
@@ -178,5 +182,5 @@ button:focus-visible {
 
 .card-panel:hover {
   border-color: rgba(142, 168, 150, 0.16);
-  background: linear-gradient(180deg, rgba(16, 25, 19, 0.58) 0%, rgba(10, 15, 12, 0.34) 100%);
+  background: linear-gradient(180deg, rgba(10, 15, 11, 0.62) 0%, rgba(0, 0, 0, 0.78) 100%);
 }

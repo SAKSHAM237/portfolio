@@ -31,7 +31,7 @@ function go(href) {
 <template>
   <header
     id="main-header"
-    class="fixed top-0 left-0 right-0 z-[9600] border-b border-[#8ea896]/[0.07] bg-[#070b08]/88 backdrop-blur-md no-bh"
+    class="fixed top-0 left-0 right-0 z-[9600] border-b border-[#8ea896]/[0.05] bg-black/[0.02] no-bh"
     :data-mode="mode"
   >
     <div

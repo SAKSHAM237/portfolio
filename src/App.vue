@@ -9,6 +9,7 @@ import { startBlackHoleState, stopBlackHoleState } from './utils/blackHoleState'
 import { startBlackHolePull } from './utils/useBlackHolePull'
 
 import BlackHoleForeground from './components/BlackHoleForeground.vue'
+import AnimatedCursor from './components/AnimatedCursor.vue'
 import Loader from './components/Loader.vue'
 import BlackLiquidWebGL from './components/BlackLiquidWebGL.vue'
 import CustomHeader from './components/CustomHeader.vue'
@@ -137,6 +138,7 @@ onUnmounted(() => {
       @mode-change="onModeChange"
     />
     <BlackHoleForeground />
+    <AnimatedCursor />
 
     <div class="relative" :style="introReady ? undefined : 'visibility: hidden'">
       <CustomHeader
