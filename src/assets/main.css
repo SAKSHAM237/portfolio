@@ -4,9 +4,17 @@
 @custom-variant custom-desktop (@media (width >= 1120px));
 @custom-variant custom-touchable (@media (hover: none) and (pointer: coarse));
 
+@font-face {
+  font-family: "Haribaico Script";
+  src: url("/fonts/HaribaicoScript.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --color-black: #000000;
-  --color-surface: #090b04;
+  --color-surface: #0b0d05;
   --color-surface-elevated: #0d1006;
   --color-white: #eef0e6;
   --color-muted: #9aa086;
@@ -14,6 +22,7 @@
   --color-algae-bright: #a4b06c;
   --color-line: rgba(118, 132, 58, 0.08);
   --font-display: "Space Grotesk", "MiSans VF", "Roboto", system-ui, sans-serif;
+  --font-script: "Haribaico Script", "Space Grotesk", cursive;
   --font-main: "MiSans VF", "Roboto", system-ui, sans-serif;
   --font-secondary: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
