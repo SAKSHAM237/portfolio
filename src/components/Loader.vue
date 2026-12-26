@@ -10,7 +10,7 @@ onMounted(() => {
   intro = playIntro({
     firstName: 'Saksham',
     lastName: 'Sharma',
-    once: true,
+    once: false,
     onReveal: () => emit('loaderStartEnding'),
     onDone: () => emit('endLoader'),
   })
