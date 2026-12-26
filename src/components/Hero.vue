@@ -1,53 +1,20 @@
 <script setup>
-import { nextTick, onMounted, ref, watch } from 'vue'
+import { onMounted, onUnmounted, ref, watch } from 'vue'
 import gsap from 'gsap'
-import { SplitText } from 'gsap/SplitText'
-import {
-  GLITCH_CHARS,
-  formatIndiaTime,
-  isTouchDevice,
-  runWithFonts,
-  startTimeBlink,
-  useGsapContext,
-} from '../utils/env'
-import TextEasterEgg from './TextEasterEgg.vue'
-import Cta from './Cta.vue'
+import { formatIndiaTime, useGsapContext } from '../utils/env'
 
 const props = defineProps({
-  block: { type: Object, required: true },
-  mobileLinks: { type: Array, required: true },
+  brand: { type: Object, required: true },
+  hero: { type: Object, required: true },
   pageIsReady: { type: Boolean, default: false },
 })
 
-const emit = defineEmits(['scrollTo', 'introReady'])
+const emit = defineEmits(['navigate', 'introReady'])
 
-const nameBullet = ref(null)
-const timeBullet = ref(null)
-const scrollToCta = ref(null)
-const textCtn = ref(null)
-const textEasterEggCtn = ref(null)
+const rootEl = ref(null)
 const indiaTime = ref('')
-const text1 = ref(null)
-const text1Target = ref(null)
-const text2 = ref(null)
-const text2Target = ref(null)
-const text3 = ref(null)
-const text3Target = ref(null)
-const text2Bis = ref(null)
-const text2BisTarget = ref(null)
-const text4 = ref(null)
-const text4Target = ref(null)
-const textLeft = ref(null)
-const textLeftTarget = ref(null)
-const textRight = ref(null)
-const textRightTarget = ref(null)
-const textsMobile = ref([])
-const textsMobileTarget = ref([])
-
-let scrollBtnTl = null
+let timer = null
 let introTl = null
-let headingTl = null
-const headingProgress = { value: 0 }
 const ctx = useGsapContext()
 
 watch(
@@ -57,254 +24,119 @@ watch(
   },
 )
 
-function buildHeadingTl(lines) {
-  const tl = gsap.timeline({ paused: true })
-  lines.forEach((line, idx) => {
-    tl.mainTextIn(line, { duration: 1.5, ease: 'expo.out' }, `${0.1 * idx}`).set(
-      line,
-      { clearProps: 'clipPath' },
-      '>',
-    )
-  })
-  return tl
-}
-
-function setup() {
-  introTl = gsap.timeline({ paused: true })
-
-  SplitText.create(textCtn.value.children, {
-    type: 'lines, chars',
-    linesClass: 'hero-line-++',
-    charsClass: 'bh-atom',
-    autoSplit: true,
-    aria: 'none',
-    onSplit: (self) => {
-      ctx.add(() => {
-        headingTl?.kill()
-        headingTl = buildHeadingTl(self.lines)
-        headingTl.progress(headingProgress.value)
-      })
-    },
-  })
-
-  introTl.to(headingProgress, {
-    value: 1,
-    duration: headingTl ? headingTl.duration() : 1.5,
-    ease: 'power1.out',
-    onUpdate: () => headingTl?.progress(headingProgress.value),
-  })
-
-  const scramblePairs = [
-    { from: text1.value, to: text1Target.value },
-    { from: text2.value, to: text2Target.value },
-    { from: text2Bis.value, to: text2BisTarget.value },
-    { from: text3.value, to: text3Target.value },
-    { from: text4.value.children[0], to: text4Target.value },
-    { from: textLeft.value.children[0], to: textLeftTarget.value },
-    { from: textRight.value.children[0].children[0], to: textRightTarget.value.children[0] },
-    {
-      from: textRight.value.children[0].children[1],
-      to: textRightTarget.value.children[1].children[0].children[0].children,
-      delay: 0.15,
-    },
-  ]
-
-  textsMobileTarget.value.forEach((comp, idx) => {
-    if (comp?.$el && textsMobile.value[idx]) {
-      scramblePairs.push({
-        from: textsMobile.value[idx],
-        to: comp.$el.children[0].children[0].children,
-        delay: 0.15,
-      })
-    }
-  })
-
-  scramblePairs.forEach((pair) => {
-    if (!pair.from || !pair.to) return
-    introTl.to(
-      pair.to,
-      {
-        scrambleText: { text: pair.from.textContent, chars: GLITCH_CHARS, speed: 0.6 },
-        duration: 1.2,
-        ease: 'expo.out',
-      },
-      0.5 + (pair.delay ?? 0),
-    )
-  })
-
-  introTl.from('.header-scroll-bar', { scaleX: 0, transformOrigin: 'left', duration: 1, ease: 'expo.inOut' }, 0.5)
-  introTl.fromTo(
-    '.scroll-bar-number',
-    { xPercent: 50, clipPath: 'inset(0% 50% 0% 50%)' },
-    { xPercent: 0, clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'expo.out' },
-    1,
-  )
-  introTl.from(scrollToCta.value, { scale: 0, transformOrigin: 'left bottom', duration: 0.7, ease: 'expo.inOut' }, 0.5)
-
-  gsap.set(scrollToCta.value.children[1], { y: 0, yPercent: -175 })
-  scrollBtnTl = gsap
-    .timeline({ paused: true })
-    .from(scrollToCta.value.children[0], { yPercent: -175, duration: 0.67, ease: 'expo.inOut' }, 0.8)
-    .addLabel('in')
-    .to(scrollToCta.value.children[0], { yPercent: 175, duration: 0.67, ease: 'none' })
-    .to(scrollToCta.value.children[1], { yPercent: 0, duration: 0.67, ease: 'none' }, '<')
-    .addLabel('hover')
-
-  introTl.add(scrollBtnTl.tweenTo('in'), 0)
-
-  gsap.utils.toArray('.header-right-link .original-child').forEach((el) => {
-    const label = el.textContent
-    el.textContent = ''
-    introTl.to(el, { scrambleText: { text: label, chars: GLITCH_CHARS, speed: 0.6 }, duration: 1.2, ease: 'expo.out' }, 0.5)
-  })
-
-  introTl.from('.header-contact-link', { scaleX: 0, transformOrigin: 'right', duration: 1, ease: 'expo.inOut' }, 0.5)
-  introTl.mainTextIn('.header-contact-link .cta-alt-text', { duration: 1, ease: 'expo.out' }, 1.2)
-  introTl.from(
-    [textEasterEggCtn.value.$el.children[1], nameBullet.value, timeBullet.value],
-    { scale: 0, duration: 1, ease: 'expo.inOut' },
-    0.5,
-  )
-  introTl.from('#hero a svg, #main-header a svg, .hero-svg, .header-switch-mode', { scale: 0, ease: 'expo.inOut', duration: 0.6 }, 0.8)
-}
-
-function scrollDown() {
-  emit('scrollTo', window.innerHeight)
-}
-
-function animateScrollBtn(label) {
-  if (!isTouchDevice()) scrollBtnTl?.tweenTo(label, { ease: 'expo.out' })
-}
-
-onMounted(async () => {
+onMounted(() => {
   indiaTime.value = formatIndiaTime()
-  await nextTick()
-  runWithFonts(ctx, () => {
-    setup()
+  timer = setInterval(() => {
+    indiaTime.value = formatIndiaTime()
+  }, 15000)
+
+  ctx.add(() => {
+    introTl = gsap.timeline({ paused: true })
+    introTl.from(
+      rootEl.value.querySelectorAll('.hero-reveal'),
+      { y: 20, opacity: 0, duration: 0.68, stagger: 0.06, ease: 'power3.out', clearProps: 'transform,opacity' },
+      0.04,
+    )
     emit('introReady')
-    if (props.pageIsReady) introTl?.play()
-    startTimeBlink(timeBullet.value, () => {
-      if (text2BisTarget.value) text2BisTarget.value.textContent = formatIndiaTime()
-    })
+    if (props.pageIsReady) introTl.play()
   })
+})
+
+onUnmounted(() => {
+  if (timer) clearInterval(timer)
 })
 </script>
 
 <template>
-  <section id="hero" class="h-svh flex flex-col items-center justify-between p-(--grid-margin)">
-    <div class="flex flex-col justify-center items-center w-full relative custom-tab:text-center">
-      <h1
-        class="text-xxl mt-[1.71em] w-full [&_.font-ter]:inline-block [&_.font-ter]:leading-[0.3] [&_.font-ter]:mt-[0.45em] [&_.font-ter]:mb-[0.1em] custom-tab:[&_.font-ter]:my-[unset] custom-tab:[&_.font-ter]:leading-[0.85] custom-tab:mt-[0.44em]"
-      >
-        <span class="sr-only">{{ block.subtext_3 }}, </span>
-        <span ref="textCtn" class="block" v-html="block.headingHtml"></span>
-      </h1>
-
-      <div
-        class="flex justify-between text-xs leading-[0.9] mt-[1.42em] font-secondary flex-wrap pb-[2.5em] custom-tab:w-11/12 custom-tab:pb-[unset] custom-tab:mt-[1em] custom-tab:flex-row-reverse custom-desktop:w-8/12"
-      >
-        <div class="flex justify-between w-full items-start custom-tab:w-34/100">
-          <div class="font-[700] text-ms flex items-center">
-            <div ref="nameBullet" class="bg-white aspect-square w-[0.88em] mr-[0.5em] bh-atom"></div>
-            <div class="relative">
-              <div ref="text3" class="opacity-0">{{ block.subtext_3 }}</div>
-              <div ref="text3Target" class="absolute left-[0] top-[0] w-full glitch-text bh-atom"></div>
-            </div>
-          </div>
-          <div class="text-left relative">
-            <div ref="text4" class="opacity-0" v-html="block.subtext_4_html"></div>
-            <div ref="text4Target" class="absolute left-[0] top-[0] w-full glitch-text bh-atom"></div>
-          </div>
-        </div>
-
-        <div class="flex justify-between w-full flex-wrap custom-tab:w-4/10 custom-tab:flex-row-reverse">
-          <div class="mt-[1.42em] w-full custom-tab:mt-[unset] custom-tab:w-[unset]">
-            <div class="relative">
-              <div ref="text2" class="opacity-0">{{ block.subtext_2 }}</div>
-              <div ref="text2Target" class="absolute left-[0] top-[0] w-full glitch-text bh-atom"></div>
-            </div>
-            <div class="flex items-center">
-              <div ref="timeBullet" class="w-[0.35em] mr-[0.57em] aspect-square rounded-full bg-white bh-atom"></div>
-              <div class="relative">
-                <div ref="text2Bis" class="opacity-0">{{ indiaTime }}</div>
-                <div ref="text2BisTarget" class="absolute left-[0] top-[0] w-full glitch-text bh-atom"></div>
-              </div>
-            </div>
-          </div>
-          <div class="relative mt-[1.42em] custom-tab:mt-[unset]">
-            <div ref="text1" class="opacity-0">{{ block.subtext_1 }}</div>
-            <div ref="text1Target" class="absolute left-[0] top-[0] w-full glitch-text bh-atom"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex justify-between w-full absolute bottom-[0] left-[0]">
-        <div>
-          <svg class="hero-svg bh-atom" width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 10V0H1.42857V8.57143H10V10H0Z" fill="white" />
-          </svg>
-        </div>
-        <div class="-rotate-90">
-          <svg class="hero-svg bh-atom" width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 10V0H1.42857V8.57143H10V10H0Z" fill="white" />
-          </svg>
-        </div>
-      </div>
-    </div>
-
-    <div class="flex justify-between items-end font-secondary self-stretch text-xs">
-      <div class="w-35/60 custom-tab:w-3/12 custom-desktop:flex custom-desktop:items-center">
-        <button
-          ref="scrollToCta"
-          type="button"
-          aria-label="Scroll to next section"
-          class="hidden custom-tab:flex clickable bh-atom relative w-[10.22svw] aspect-square border mr-[1em] justify-center items-center overflow-hidden cursor-pointer custom-tab:w-[4svw] custom-desktop:w-[2.37svw]"
-          @click="scrollDown"
-          @mouseenter="animateScrollBtn('hover')"
-          @mouseleave="animateScrollBtn('in')"
-        >
-          <svg class="pointer-events-none w-5/10 h-auto rotate-135" width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0.707031 0.707031V2.01376L5.88297 2.01839L0.243652 7.65771L1.17041 8.58447L6.80973 2.94515L6.8051 8.12109H8.12109V0.707031H0.707031Z" fill="white" />
-          </svg>
-          <svg class="pointer-events-none absolute w-5/10 h-auto rotate-135 -translate-y-[175%]" width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0.707031 0.707031V2.01376L5.88297 2.01839L0.243652 7.65771L1.17041 8.58447L6.80973 2.94515L6.8051 8.12109H8.12109V0.707031H0.707031Z" fill="white" />
-          </svg>
-        </button>
-        <div class="relative mt-[1.07em] custom-desktop:mt-[unset]">
-          <div ref="textLeft" class="opacity-0" v-html="block.left_text_html"></div>
-          <div ref="textLeftTarget" class="absolute left-[0] bottom-[0] w-full glitch-text bh-atom"></div>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-between items-end">
-        <div class="items-end hidden custom-tab:flex">
-          <TextEasterEgg ref="textEasterEggCtn" class="bh-atom" :text="block.hidden_text" />
-        </div>
-
-        <div class="relative custom-tab:mt-[2.35em] custom-desktop:mt-[2.8em]">
-          <div
-            ref="textRight"
-            class="opacity-0 has-inner-link-s [&_.other]:hidden custom-tab:[&_.other]:inline"
-            v-html="block.right_text_html"
-          ></div>
-          <div ref="textRightTarget" class="absolute right-[0] top-[0] text-right min-w-full w-max bh-atom">
-            <span class="glitch-text hidden custom-tab:inline-block"></span>
-            <Cta :link="{ url: block.right_text_url, text: '' }" class="ml-[0.8em] inline-block" />
+  <section
+    id="top"
+    ref="rootEl"
+    class="relative min-h-svh flex flex-col justify-center pt-[96px] pb-[64px]"
+  >
+    <div class="section-shell">
+      <div class="grid grid-cols-1 custom-desktop:grid-cols-12 gap-10 custom-desktop:gap-12 items-center">
+        <div class="custom-desktop:col-span-8">
+          <div class="hero-reveal flex flex-wrap items-center gap-x-4 gap-y-2 mb-6">
+            <span class="bh-atom inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-[#8ea896]/35 bg-[#0c120e]/85 font-[var(--font-secondary)] text-[11px] text-[#b4cbb9]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#8ea896]"></span>
+              {{ brand.status }}
+            </span>
+            <span class="bh-atom font-[var(--font-secondary)] text-[11px] text-[#8ea896]">
+              {{ brand.location }} · {{ indiaTime }}
+            </span>
           </div>
 
-          <div
-            v-for="(social, idx) in mobileLinks"
-            :key="idx"
-            class="relative custom-tab:hidden text-right mt-[1em]"
+          <h1
+            class="hero-reveal font-[var(--font-display)] font-medium text-[clamp(3.3rem,10.2vw,7.6rem)] leading-[0.89] tracking-[-0.048em] text-[#edf1ed]"
           >
-            <div :ref="(el) => (textsMobile[idx] = el)" class="opacity-0">{{ social.text }}</div>
-            <div class="absolute right-[0] top-[0] text-right min-w-full w-max">
-              <Cta
-                :ref="(el) => (textsMobileTarget[idx] = el)"
-                :link="{ url: social.url, text: '' }"
-                class="inline-block"
-              />
+            <span class="block bh-atom">{{ hero.titleLine1 }}</span>
+            <span class="block bh-atom text-[#8ea896]">{{ hero.titleLine2 }}</span>
+          </h1>
+
+          <p class="hero-reveal mt-6 max-w-[54ch] text-[clamp(1rem,1.4vw,1.18rem)] leading-[1.48] tracking-[-0.015em] text-[#c7d3ca]">
+            {{ hero.summary }}
+          </p>
+
+          <div class="hero-reveal mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="#work"
+              class="ui-btn ui-btn-primary"
+              @click.prevent="emit('navigate', '#work')"
+            >
+              View Work
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a
+              href="https://github.com/SAKSHAM237"
+              target="_blank"
+              rel="noreferrer"
+              class="ui-btn"
+            >
+              GitHub
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a :href="`mailto:${brand.email}`" class="ui-btn">
+              {{ brand.email }}
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-reveal custom-desktop:col-span-4 flex justify-start custom-desktop:justify-end">
+          <div class="card-panel p-6 w-full max-w-[330px] flex flex-col items-center text-center">
+            <svg
+              viewBox="0 0 240 240"
+              class="w-[184px] h-[184px] text-[#edf1ed]"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle cx="120" cy="120" r="102" stroke="#8ea896" stroke-opacity="0.28" stroke-dasharray="3 5" />
+              <circle cx="120" cy="120" r="76" stroke="#8ea896" stroke-opacity="0.48" />
+              <ellipse cx="120" cy="120" rx="98" ry="30" stroke="#edf1ed" stroke-opacity="0.78" stroke-width="1.2" transform="rotate(-22 120 120)" />
+              <ellipse cx="120" cy="120" rx="68" ry="18" stroke="#8ea896" stroke-opacity="0.65" stroke-width="1" transform="rotate(34 120 120)" />
+              <line x1="120" y1="12" x2="120" y2="228" stroke="#8ea896" stroke-opacity="0.16" />
+              <line x1="12" y1="120" x2="228" y2="120" stroke="#8ea896" stroke-opacity="0.16" />
+              <circle cx="120" cy="120" r="24" fill="#060907" stroke="#edf1ed" stroke-width="1.5" />
+              <circle cx="187" cy="92" r="3.5" fill="#b4cbb9" />
+              <circle cx="67" cy="156" r="2.5" fill="#8ea896" />
+              <text x="120" y="218" text-anchor="middle" fill="#8ea896" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.2">
+                rₛ = 2GM / c²
+              </text>
+            </svg>
+            <div class="w-full pt-4 mt-4 border-t border-[#8ea896]/20 flex justify-between font-[var(--font-secondary)] text-[10.5px] text-[#a6b4aa] uppercase tracking-[0.06em]">
+              <span class="bh-atom">Python · React · C++</span>
+              <span class="bh-atom">AI Workflows</span>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-reveal mt-12 pt-6 border-t border-[#8ea896]/22 grid grid-cols-2 custom-tab:grid-cols-4 gap-6">
+        <div v-for="metric in hero.metrics" :key="metric.value" class="flex flex-col gap-1">
+          <div class="bh-atom font-[var(--font-display)] text-[clamp(1.6rem,2.6vw,2.2rem)] font-medium tracking-[-0.035em] text-[#edf1ed] leading-none">
+            {{ metric.value }}
+          </div>
+          <div class="bh-atom font-[var(--font-secondary)] text-[11px] leading-[1.2] text-[#8ea896] whitespace-pre-line max-w-[14ch]">
+            {{ metric.label }}
           </div>
         </div>
       </div>

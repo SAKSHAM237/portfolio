@@ -1,42 +1,24 @@
 <script setup>
 import { onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import gsap from 'gsap'
-import { SplitText } from 'gsap/SplitText'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin'
-import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin'
-import { CustomEase } from 'gsap/CustomEase'
 import Lenis from 'lenis'
 import { siteData } from './data/siteData'
 import { isTouchDevice, prefersReducedMotion, useViewportAndMouse } from './utils/env'
 import { startBlackHoleState, stopBlackHoleState } from './utils/blackHoleState'
 import { startBlackHolePull } from './utils/useBlackHolePull'
 
-import AnimatedCursor from './components/AnimatedCursor.vue'
 import BlackHoleForeground from './components/BlackHoleForeground.vue'
 import Loader from './components/Loader.vue'
 import BlackLiquidWebGL from './components/BlackLiquidWebGL.vue'
 import CustomHeader from './components/CustomHeader.vue'
 import Hero from './components/Hero.vue'
 import About from './components/About.vue'
-import Confidential from './components/Confidential.vue'
 import Technos from './components/Technos.vue'
 import Projects from './components/Projects.vue'
 import CustomFooter from './components/CustomFooter.vue'
 
-gsap.registerPlugin(SplitText, ScrollTrigger, ScrambleTextPlugin, DrawSVGPlugin, CustomEase)
-gsap.registerEffect({
-  name: 'mainTextIn',
-  effect: (targets, config) =>
-    gsap.fromTo(
-      targets,
-      { clipPath: 'inset(-50% 0% 150% 0%)', yPercent: 110 },
-      { duration: config.duration, ease: config.ease, delay: config.delay, yPercent: 0, clipPath: 'inset(-50% 0% 0% 0%)' },
-    ),
-  defaults: { duration: 1, ease: 'none', delay: 0 },
-  extendTimeline: true,
-})
-CustomEase.create('custom-loader', 'M0,0 C0.104,0.204 0.711,0.986 1,1')
+gsap.registerPlugin(ScrollTrigger)
 
 const viewport = useViewportAndMouse()
 const targetHover = ref(null)
@@ -44,7 +26,6 @@ const lenis = shallowRef(null)
 const loaderDone = ref(false)
 const loaderStartEnding = ref(false)
 const introReady = ref(false)
-const modeSwitched = ref(false)
 const touch = ref(true)
 const webglRef = ref(null)
 const mode = ref(0)
@@ -89,12 +70,12 @@ function bindHoverListeners() {
   document.documentElement.addEventListener('mouseleave', () => (pointerInside = false), { signal: abortCtrl.signal })
 }
 
-function scrollTo(target, duration = 1.5) {
-  lenis.value?.scrollTo(target, {
+function navigateTo(target) {
+  const dest = target === '#top' ? 0 : target
+  lenis.value?.scrollTo(dest, {
     immediate: prefersReducedMotion(),
-    duration,
-    easing: (t) =>
-      t === 0 ? 0 : t === 1 ? 1 : t < 0.5 ? 2 ** (20 * t - 10) / 2 : (2 - 2 ** (-20 * t + 10)) / 2,
+    duration: 1.05,
+    offset: dest === 0 ? 0 : -60,
   })
 }
 
@@ -111,7 +92,6 @@ function onLoaderStartEnding() {
 
 function onModeChange(newMode) {
   mode.value = newMode
-  modeSwitched.value = true
 }
 
 onMounted(() => {
@@ -142,18 +122,11 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div>
-    <AnimatedCursor
-      color="255,255,255"
-      :inner-size="8"
-      :outer-size="35"
-      :inner-scale="1"
-      :outer-scale="1.7"
-      :outer-alpha="0"
-      :trailing-speed="8"
-    />
-    <BlackHoleForeground />
+  <div class="relative">
     <Loader v-if="!loaderDone" @end-loader="onEndLoader" @loader-start-ending="onLoaderStartEnding" />
+
+    <!-- Ambient WebGL background (-z-1), page content (auto -> swallowed by black hole),
+         black hole canvas (z-9000), and all buttons/links/header (z-9500 -> strictly ABOVE black hole) -->
     <BlackLiquidWebGL
       ref="webglRef"
       :lenis="lenis"
@@ -163,33 +136,46 @@ onUnmounted(() => {
       :page-is-ready="loaderStartEnding"
       @mode-change="onModeChange"
     />
+    <BlackHoleForeground />
 
-    <div :style="introReady ? undefined : 'visibility: hidden'">
+    <div class="relative" :style="introReady ? undefined : 'visibility: hidden'">
       <CustomHeader
-        :block="siteData.header"
+        :brand="siteData.brand"
+        :nav="siteData.nav"
         :lenis="lenis"
         :mode="mode"
         @switch-mode="webglRef?.toggleMode()"
+        @navigate="navigateTo"
       />
       <main>
         <Hero
+          :brand="siteData.brand"
+          :hero="siteData.hero"
           :page-is-ready="loaderDone"
-          :block="siteData.hero"
-          :mobile-links="siteData.header.socials"
-          @scroll-to="scrollTo"
+          @navigate="navigateTo"
           @intro-ready="introReady = true"
         />
-        <About :html="siteData.about_text_html" />
-        <Confidential :block="siteData.confidential" :hidden-items="siteData.confidential_hidden" />
-        <Technos :mouse="viewport.mouse" :block="siteData.about_secondary" />
+        <About :about="siteData.about" />
+        <Technos
+          :stack="siteData.stack"
+          :coords="siteData.brand.coords"
+          :mouse="viewport.mouse"
+        />
         <Projects
           :projects="siteData.projects"
-          :title="siteData.title"
+          :title="siteData.projectsTitle"
+          :heading="siteData.projectsHeading"
           :credentials="siteData.credentials"
-          :credentials-title="siteData.credentials_title"
+          :credentials-label="siteData.credentialsLabel"
+          :credentials-heading="siteData.credentialsHeading"
         />
       </main>
-      <CustomFooter :block="siteData.footer" @scroll-to="scrollTo" />
+      <CustomFooter
+        :brand="siteData.brand"
+        :socials="siteData.socials"
+        :footer="siteData.footer"
+        @navigate="navigateTo"
+      />
     </div>
   </div>
 </template>

@@ -23,15 +23,42 @@ export function startBlackHolePull() {
   let scanSeq = 0
 
   function collectAtoms() {
-    const raw = Array.from(document.querySelectorAll('.bh-atom'))
-    // Avoid nesting transforms: keep only leaf .bh-atom nodes (skip any that contain another .bh-atom)
+    // Collect EVERY non-interactive content element (headings, metrics, paragraphs, project details, tags, pills, SVGs)
+    // so the black hole pulls and swallows ALL text/info while leaving buttons & links untouched above z-9000.
+    const selector = [
+      '.bh-atom',
+      'main h1',
+      'main h2',
+      'main h3',
+      'main p',
+      'main li',
+      'main .mono-label',
+      'main svg',
+      'footer h2',
+      'footer p',
+      'footer .mono-label',
+      'footer span',
+    ].join(',')
+
+    const interactiveSel = 'a, button, [role="button"], input, textarea, select, label, .clickable, .ui-btn, .no-bh, #main-header'
+    const raw = Array.from(document.querySelectorAll(selector)).filter((el) => {
+      if (!el.isConnected) return false
+      // Skip anything that IS or sits INSIDE a button/link/header
+      if (el.closest(interactiveSel)) return false
+      // Skip any container that CONTAINS a button/link (so pulling text never drags a link!)
+      if (el.querySelector('a, button, [role="button"], .clickable, .ui-btn')) return false
+      // Skip bare inline wrappers inside footer buttons/links or empty nodes
+      if (el.tagName !== 'SVG' && el.tagName !== 'svg' && !el.textContent?.trim()) return false
+      return true
+    })
+
+    // Avoid nested pulls: keep only leaf nodes among matched candidates
     const rawSet = new Set(raw)
     const next = []
     for (let i = 0; i < raw.length; i++) {
       const el = raw[i]
-      if (!el.isConnected) continue
       let hasChildAtom = false
-      const nested = el.querySelectorAll('.bh-atom')
+      const nested = el.querySelectorAll(selector)
       for (let j = 0; j < nested.length; j++) {
         if (rawSet.has(nested[j])) {
           hasChildAtom = true
@@ -46,7 +73,7 @@ export function startBlackHolePull() {
         const frac = hash - Math.floor(hash)
         state = {
           el,
-          isFixed: !!el.closest('#main-header'),
+          isFixed: false,
           restX: 0,
           restY: 0,
           ox: 0,

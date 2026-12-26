@@ -121,9 +121,9 @@ function tick() {
   st.vy *= velDecay
   st.speed = Math.hypot(st.vx, st.vy)
 
-  // Target energy is strictly > 0 ONLY while moving (collapses smoothly back to 0 when stopped)
+  // Full-strength black hole merges text/content around the cursor; buttons stay cleanly above at z-9500
   const speedNorm = Math.min(1, st.speed / 1100)
-  const targetEnergy = activeMove ? Math.min(1, 0.58 + speedNorm * 0.48) : 0
+  const targetEnergy = activeMove ? Math.min(1, 0.58 + speedNorm * 0.44) : 0
 
   // Snappy opening when moving, smooth collapse when stopped
   const rate = targetEnergy > st.energy ? 13.5 : 2.8

@@ -257,6 +257,6 @@ onUnmounted(() => {
   <canvas
     ref="canvasRef"
     aria-hidden="true"
-    class="fixed inset-0 w-svw h-lvh pointer-events-none z-9000"
+    class="fixed inset-0 w-svw h-lvh pointer-events-none z-[9000]"
   ></canvas>
 </template>
