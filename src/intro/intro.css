@@ -1,0 +1,73 @@
+.atom-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  overflow: hidden;
+  transition: opacity .35s ease;
+}
+.atom-intro canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* also the fallback if WebGL is unavailable */
+.atom-intro .ai-bg {
+  background: radial-gradient(60% 75% at 50% 18%, #101914, #050806 55%, #000000);
+}
+.atom-intro .ai-name {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max-content;
+  margin: 0;
+  transform-origin: 0 0;
+  white-space: nowrap;
+  color: #edf1ed;
+  font-family: var(--intro-font, var(--font-display), "Haribaico Script", cursive);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+}
+.atom-intro .ai-name span {
+  display: block;
+  width: max-content;
+  padding-bottom: .04em;
+  margin-bottom: -.04em;
+}
+.atom-intro .ai-name span + span {
+  color: var(--intro-accent, #8fa398);
+}
+.atom-intro button {
+  position: absolute;
+  right: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  padding: 8px 14px;
+  font: 400 13px/1 var(--font-main, "Matcha Winter", system-ui, sans-serif);
+  color: #cfd8d4;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(142, 168, 150, 0.18);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.atom-intro button:hover,
+.atom-intro button:focus-visible {
+  color: #fff;
+  border-color: rgba(255, 255, 255, .6);
+}
+html.atom-intro-playing {
+  overflow: hidden;
+}
+
+/* Optional: give any element class="intro-stagger" to have it rise in as the intro ends.
+   Content is only hidden while the intro is actually running. */
+.intro-stagger {
+  transition: opacity .5s ease, transform .5s ease;
+  transition-delay: calc(var(--i, 0) * 160ms);
+}
+html.atom-intro-playing:not(.atom-intro-reveal) .intro-stagger {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: none;
+}
