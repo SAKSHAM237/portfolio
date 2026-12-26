@@ -108,10 +108,10 @@ export const siteData = {
       role: 'Solo · Full-Stack',
       summary:
         'Real-time 3D astronomical tracker & space telemetry platform using a hybrid architecture: server-cached ISS, NASA NeoWs, and EONET feeds in MongoDB paired with client-side ephemeris and a 60 FPS sky dome.',
-      scopeNote: 'Live custom domain pending migration to zenith.saksham.software.',
+      scopeNote: 'Live at zenith.saksham.software.',
       tags: ['React', 'Node.js', 'GraphQL', 'MongoDB', 'Ephemeris'],
       signal: '60 FPS Sky Dome · Hybrid Cache',
-      link: { url: 'https://github.com/SAKSHAM237', text: 'GitHub' },
+      link: { url: 'https://github.com/SAKSHAM237/ZENITH', text: 'GitHub' },
     },
     {
       index: '02',
