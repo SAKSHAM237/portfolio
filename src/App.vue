@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
+import { onMounted, onUnmounted, ref, shallowRef } from 'vue'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
@@ -10,7 +10,6 @@ import { startBlackHolePull } from './utils/useBlackHolePull'
 
 import BlackHoleForeground from './components/BlackHoleForeground.vue'
 import AnimatedCursor from './components/AnimatedCursor.vue'
-import Loader from './components/Loader.vue'
 import BlackLiquidWebGL from './components/BlackLiquidWebGL.vue'
 import CustomHeader from './components/CustomHeader.vue'
 import Hero from './components/Hero.vue'
@@ -24,25 +23,15 @@ gsap.registerPlugin(ScrollTrigger)
 const viewport = useViewportAndMouse()
 const targetHover = ref(null)
 const lenis = shallowRef(null)
-const loaderDone = ref(false)
-const loaderStartEnding = ref(false)
-const introReady = ref(false)
 const touch = ref(true)
 const webglRef = ref(null)
 const mode = ref(0)
 let stopPull = null
 
-watch([loaderDone, loaderStartEnding], ([done, ending]) => {
-  const html = document.documentElement
-  html.classList.toggle('is-loading', !done)
-  html.classList.toggle('is-loader-dark', !ending)
-})
-
 const abortCtrl = new AbortController()
 let pointerInside = false
 
 const rafLenis = (time) => lenis.value?.raf(time * 1000)
-const preventTouch = (e) => e.preventDefault()
 
 function checkHoverAtPointer() {
   if (!pointerInside || touch.value) return
@@ -80,17 +69,6 @@ function navigateTo(target) {
   })
 }
 
-function onEndLoader() {
-  loaderDone.value = true
-  introReady.value = true
-  window.removeEventListener('touchmove', preventTouch)
-  lenis.value?.start()
-}
-
-function onLoaderStartEnding() {
-  loaderStartEnding.value = true
-}
-
 function onModeChange(newMode) {
   mode.value = newMode
 }
@@ -104,10 +82,6 @@ onMounted(() => {
   const instance = new Lenis({ smoothWheel: !prefersReducedMotion() })
   instance.on('scroll', onLenisScroll)
   lenis.value = instance
-  if (!loaderDone.value) {
-    instance.stop()
-    window.addEventListener('touchmove', preventTouch, { passive: false })
-  }
   gsap.ticker.add(rafLenis, false, true)
   gsap.ticker.lagSmoothing(0)
 })
@@ -118,14 +92,11 @@ onUnmounted(() => {
   stopBlackHoleState()
   lenis.value?.destroy()
   abortCtrl.abort()
-  window.removeEventListener('touchmove', preventTouch)
 })
 </script>
 
 <template>
   <div class="relative">
-    <Loader v-if="!loaderDone" @end-loader="onEndLoader" @loader-start-ending="onLoaderStartEnding" />
-
     <!-- Ambient WebGL background (-z-1), page content (auto -> swallowed by black hole),
          black hole canvas (z-9000), and all buttons/links/header (z-9500 -> strictly ABOVE black hole) -->
     <BlackLiquidWebGL
@@ -134,13 +105,12 @@ onUnmounted(() => {
       :target-hover="targetHover"
       :mouse="viewport.mouse"
       :win="viewport.dimensions.value"
-      :page-is-ready="loaderStartEnding"
       @mode-change="onModeChange"
     />
     <BlackHoleForeground />
     <AnimatedCursor />
 
-    <div class="relative" :style="introReady ? undefined : 'visibility: hidden'">
+    <div class="relative">
       <CustomHeader
         :brand="siteData.brand"
         :nav="siteData.nav"
@@ -153,9 +123,7 @@ onUnmounted(() => {
         <Hero
           :brand="siteData.brand"
           :hero="siteData.hero"
-          :page-is-ready="loaderDone"
           @navigate="navigateTo"
-          @intro-ready="introReady = true"
         />
         <About :about="siteData.about" />
         <Technos

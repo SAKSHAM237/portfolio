@@ -292,7 +292,7 @@ export function startBlackHolePull() {
   window.addEventListener('scroll', onScroll, { passive: true })
   gsap.ticker.add(tick)
 
-  // Safety re-scan after fonts settle and loader opens
+  // Safety re-scan after fonts settle
   document.fonts?.ready.then(() => {
     collectAtoms()
     dirtyCache = true

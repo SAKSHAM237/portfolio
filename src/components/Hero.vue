@@ -1,28 +1,19 @@
 <script setup>
-import { onMounted, onUnmounted, ref, watch } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import gsap from 'gsap'
-import { formatIndiaTime, useGsapContext } from '../utils/env'
+import { formatIndiaTime, prefersReducedMotion, useGsapContext } from '../utils/env'
 
 const props = defineProps({
   brand: { type: Object, required: true },
   hero: { type: Object, required: true },
-  pageIsReady: { type: Boolean, default: false },
 })
 
-const emit = defineEmits(['navigate', 'introReady'])
+const emit = defineEmits(['navigate'])
 
 const rootEl = ref(null)
 const indiaTime = ref('')
 let timer = null
-let introTl = null
 const ctx = useGsapContext()
-
-watch(
-  () => props.pageIsReady,
-  (ready) => {
-    if (ready) introTl?.play()
-  },
-)
 
 onMounted(() => {
   indiaTime.value = formatIndiaTime()
@@ -30,16 +21,19 @@ onMounted(() => {
     indiaTime.value = formatIndiaTime()
   }, 15000)
 
-  ctx.add(() => {
-    introTl = gsap.timeline({ paused: true })
-    introTl.from(
-      rootEl.value.querySelectorAll('.hero-reveal'),
-      { y: 20, opacity: 0, duration: 0.68, stagger: 0.06, ease: 'power3.out', clearProps: 'transform,opacity' },
-      0.04,
-    )
-    emit('introReady')
-    if (props.pageIsReady) introTl.play()
-  })
+  if (!prefersReducedMotion()) {
+    ctx.add(() => {
+      gsap.from(rootEl.value.querySelectorAll('.hero-reveal'), {
+        y: 20,
+        opacity: 0,
+        duration: 0.68,
+        stagger: 0.06,
+        delay: 0.04,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      })
+    })
+  }
 })
 
 onUnmounted(() => {

@@ -43,7 +43,6 @@ src/
 │   ├── CustomFooter.vue            # Outro, copy-email button, socials & IST clock
 │   ├── CustomHeader.vue            # Sticky nav bar with scroll progress hairline
 │   ├── Hero.vue                    # Asymmetric hero, physics emblem & metrics rail
-│   ├── Loader.vue                  # Minimal geometric boot screen
 │   ├── Projects.vue                # Project cards & verified credentials grid
 │   └── Technos.vue                 # Stack, AI workflows, coursework & Salaah note
 ├── data/siteData.js                # Centralized portfolio content

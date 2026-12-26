@@ -15,7 +15,6 @@ const props = defineProps({
   mouse: { type: Object, required: true },
   targetHover: { type: Object, default: null },
   lenis: { type: Object, default: null },
-  pageIsReady: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['modeChange'])
@@ -101,7 +100,7 @@ const bufferUniforms = {
   iScroll: { value: 0 },
   iMouseStopped: { value: 0 },
   iTargetLeaving: { value: 0 },
-  iIntro: { value: 1 },
+  iIntro: { value: 0 },
   iIntroTurbulence: { value: 1 },
   iIntroDistort: { value: 2.5 },
   iIntroScale: { value: 0.01 },
@@ -970,14 +969,6 @@ defineExpose({ toggleMode, triggerShockwave })
 watch(() => props.win, () => resize())
 watch(() => props.mouse.value, () => onMouseUpdate())
 watch(() => props.targetHover, (el) => onTargetHoverChange(el))
-watch(
-  () => props.pageIsReady,
-  (ready) => {
-    if (ready) {
-      gsap.to(bufferUniforms.iIntro, { value: 0, duration: 3, ease: 'expo.inOut' })
-    }
-  },
-)
 
 onMounted(() => {
   isTouch = isTouchDevice()
@@ -1003,7 +994,6 @@ onUnmounted(() => {
   holdTween?.kill()
   gsap.killTweensOf([
     displayUniforms.iGlitch,
-    bufferUniforms.iIntro,
     bufferUniforms.iTargetActive,
     bufferUniforms.iTargetLeaving,
     targetRect,
