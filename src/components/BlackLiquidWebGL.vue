@@ -884,13 +884,13 @@ function initScene() {
 
   const loader = new THREE.TextureLoader()
   const noise5 = loader.load('/textures/test-noise-5.png')
-  noise5.wrapS = THREE.RepeatWrapping
-  noise5.wrapT = THREE.RepeatWrapping
+  noise5.wrapS = THREE.MirroredRepeatWrapping
+  noise5.wrapT = THREE.MirroredRepeatWrapping
   bufferUniforms.iChannel0.value = noise5
 
   const noise6 = loader.load('/textures/test-noise-6.jpg')
-  noise6.wrapS = THREE.RepeatWrapping
-  noise6.wrapT = THREE.RepeatWrapping
+  noise6.wrapS = THREE.MirroredRepeatWrapping
+  noise6.wrapT = THREE.MirroredRepeatWrapping
   displayUniforms.iChannel1.value = noise6
   displayUniforms.iShockFibers.value = noise6
   bufferUniforms.iShockFibers.value = noise6

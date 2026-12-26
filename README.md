@@ -38,7 +38,7 @@ Instead of a static résumé page, the site pairs a dark editorial palette (`#06
   - **Live IST clock** — Blinking real-time `Asia/Kolkata` clock in both the hero and footer.
   - **Click-to-copy email** (`CustomFooter.vue`) — Copies `saksham@saksham.software` to the clipboard with an animated cursor-following confirmation tooltip and keyboard accessibility (`Enter` / `Space`).
 - **Accessibility & Performance**
-  - Honors `prefers-reduced-motion` (disables shockwaves, smooth wheel scrolling, idle SVG loops, and black hole intensity).
+  - Honors `prefers-reduced-motion` for shockwaves, smooth wheel scrolling, and idle SVG loops (the cursor-driven black hole remains active on pointer movement).
   - Adapts gracefully to touch devices (disables custom cursor and hover-only timelines, caps WebGL pixel ratio at `1`, exposes a header mode switch button).
   - Preloads critical `.woff2` display and mono fonts in `index.html`.
   - Cleans up WebGL render targets, textures, listeners, `AbortController` signals, and GSAP contexts on unmount.
