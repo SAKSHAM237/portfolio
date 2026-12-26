@@ -31,7 +31,7 @@ function go(href) {
 <template>
   <header
     id="main-header"
-    class="fixed top-0 left-0 right-0 z-[9600] border-b border-[#8ea896]/20 bg-[#070b08]/88 backdrop-blur-md no-bh"
+    class="fixed top-0 left-0 right-0 z-[9600] border-b border-[#8ea896]/[0.07] bg-[#070b08]/88 backdrop-blur-md no-bh"
     :data-mode="mode"
   >
     <div
@@ -73,7 +73,7 @@ function go(href) {
         </span>
         <button
           type="button"
-          class="hidden custom-touchable:inline-flex items-center justify-center px-2.5 py-1.5 rounded-md border border-[#8ea896]/35 text-[11px] font-[var(--font-secondary)] text-[#edf1ed] bg-[#0c120e]/90"
+          class="hidden custom-touchable:inline-flex items-center justify-center px-2.5 py-1.5 rounded-md border border-[#8ea896]/[0.14] text-[11px] font-[var(--font-secondary)] text-[#edf1ed] bg-[#0c120e]/80"
           aria-label="Toggle canvas tone"
           @click="emit('switchMode')"
         >

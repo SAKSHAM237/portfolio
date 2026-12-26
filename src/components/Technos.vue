@@ -42,7 +42,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section id="stack" ref="sectionEl" class="relative py-20 custom-tab:py-28 border-t border-[#8ea896]/18">
+  <section id="stack" ref="sectionEl" class="relative py-20 custom-tab:py-28 border-t border-[#8ea896]/[0.07]">
     <div class="section-shell">
       <div class="flex flex-col custom-desktop:flex-row custom-desktop:items-end justify-between gap-6 mb-12">
         <div>
@@ -59,7 +59,7 @@ onUnmounted(() => {
           </div>
           <div
             ref="dialRef"
-            class="w-12 h-12 rounded-full border border-[#8ea896]/40 bg-[#0b110d]/85 flex items-center justify-center"
+            class="w-12 h-12 rounded-full border border-[#8ea896]/[0.12] bg-[#0b110d]/55 flex items-center justify-center"
             aria-hidden="true"
           >
             <svg ref="needleRef" width="28" height="28" viewBox="0 0 28 28" fill="none">
@@ -77,14 +77,14 @@ onUnmounted(() => {
           :key="group.title"
           class="card-panel p-5 flex flex-col"
         >
-          <h3 class="font-[var(--font-secondary)] text-[11px] uppercase tracking-[0.07em] text-[#8ea896] mb-4 pb-3 border-b border-[#8ea896]/18">
+          <h3 class="font-[var(--font-secondary)] text-[11px] uppercase tracking-[0.07em] text-[#8ea896] mb-4 pb-3 border-b border-[#8ea896]/[0.08]">
             {{ group.title }}
           </h3>
           <ul class="flex flex-wrap gap-2">
             <li
               v-for="item in group.items"
               :key="item"
-              class="px-2.5 py-1 rounded border border-[#8ea896]/25 bg-[#0e1611]/90 text-[12.5px] leading-[1.2] tracking-[-0.01em] text-[#dce5de]"
+              class="px-2.5 py-1 rounded border border-[#8ea896]/[0.10] bg-[#0e1611]/55 text-[12.5px] leading-[1.2] tracking-[-0.01em] text-[#dce5de]"
             >
               {{ item }}
             </li>

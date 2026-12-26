@@ -10,7 +10,7 @@ defineProps({
 </script>
 
 <template>
-  <section id="work" class="relative py-20 custom-tab:py-28 border-t border-[#8ea896]/18">
+  <section id="work" class="relative py-20 custom-tab:py-28 border-t border-[#8ea896]/[0.07]">
     <div class="section-shell">
       <div class="mb-12">
         <div class="mono-label mb-4">{{ title }}</div>
@@ -31,7 +31,7 @@ defineProps({
                 <span class="bh-atom">{{ project.index }}</span>
                 <span class="bh-atom opacity-40">/</span>
                 <span class="bh-atom">{{ project.year }}</span>
-                <span class="bh-atom px-2 py-0.5 rounded border border-[#8ea896]/30 text-[#b4cbb9]">
+                <span class="bh-atom px-2 py-0.5 rounded border border-[#8ea896]/[0.12] bg-[#0c120e]/45 text-[#b4cbb9]">
                   {{ project.role }}
                 </span>
               </div>
@@ -54,7 +54,7 @@ defineProps({
                 <li
                   v-for="tag in project.tags"
                   :key="tag"
-                  class="px-2 py-0.5 rounded bg-[#142018] border border-[#8ea896]/22 font-[var(--font-secondary)] text-[10.5px] text-[#c8d8cc]"
+                  class="px-2 py-0.5 rounded bg-[#142018]/65 border border-[#8ea896]/[0.08] font-[var(--font-secondary)] text-[10.5px] text-[#c8d8cc]"
                 >
                   {{ tag }}
                 </li>
@@ -76,7 +76,7 @@ defineProps({
         </article>
       </div>
 
-      <div id="credentials" class="pt-24 mt-16 border-t border-[#8ea896]/18">
+      <div id="credentials" class="pt-24 mt-16 border-t border-[#8ea896]/[0.07]">
         <div class="mb-10">
           <div class="mono-label mb-4">{{ credentialsLabel }}</div>
           <h2 class="font-[var(--font-display)] font-medium text-[clamp(1.9rem,3.2vw,2.6rem)] tracking-[-0.04em] leading-[1.0] text-[#edf1ed] max-w-[18ch]">

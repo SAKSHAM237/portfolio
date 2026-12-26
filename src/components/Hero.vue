@@ -57,7 +57,7 @@ onUnmounted(() => {
       <div class="grid grid-cols-1 custom-desktop:grid-cols-12 gap-10 custom-desktop:gap-12 items-center">
         <div class="custom-desktop:col-span-8">
           <div class="hero-reveal flex flex-wrap items-center gap-x-4 gap-y-2 mb-6">
-            <span class="bh-atom inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-[#8ea896]/35 bg-[#0c120e]/85 font-[var(--font-secondary)] text-[11px] text-[#b4cbb9]">
+            <span class="bh-atom inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-[#8ea896]/[0.12] bg-[#0c120e]/65 font-[var(--font-secondary)] text-[11px] text-[#b4cbb9]">
               <span class="w-1.5 h-1.5 rounded-full bg-[#8ea896]"></span>
               {{ brand.status }}
             </span>
@@ -122,7 +122,7 @@ onUnmounted(() => {
                 rₛ = 2GM / c²
               </text>
             </svg>
-            <div class="w-full pt-4 mt-4 border-t border-[#8ea896]/20 flex justify-between font-[var(--font-secondary)] text-[10.5px] text-[#a6b4aa] uppercase tracking-[0.06em]">
+            <div class="w-full pt-4 mt-4 border-t border-[#8ea896]/[0.08] flex justify-between font-[var(--font-secondary)] text-[10.5px] text-[#a6b4aa] uppercase tracking-[0.06em]">
               <span class="bh-atom">Python · React · C++</span>
               <span class="bh-atom">AI Workflows</span>
             </div>
@@ -130,7 +130,7 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <div class="hero-reveal mt-12 pt-6 border-t border-[#8ea896]/22 grid grid-cols-2 custom-tab:grid-cols-4 gap-6">
+      <div class="hero-reveal mt-12 pt-6 border-t border-[#8ea896]/[0.08] grid grid-cols-2 custom-tab:grid-cols-4 gap-6">
         <div v-for="metric in hero.metrics" :key="metric.value" class="flex flex-col gap-1">
           <div class="bh-atom font-[var(--font-display)] text-[clamp(1.6rem,2.6vw,2.2rem)] font-medium tracking-[-0.035em] text-[#edf1ed] leading-none">
             {{ metric.value }}

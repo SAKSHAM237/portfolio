@@ -5,7 +5,7 @@ defineProps({
 </script>
 
 <template>
-  <section id="about" class="relative py-20 custom-tab:py-28 border-t border-[#8ea896]/18">
+  <section id="about" class="relative py-20 custom-tab:py-28 border-t border-[#8ea896]/[0.07]">
     <div class="section-shell">
       <div class="grid grid-cols-1 custom-desktop:grid-cols-12 gap-10 custom-desktop:gap-12">
         <div class="custom-desktop:col-span-5">

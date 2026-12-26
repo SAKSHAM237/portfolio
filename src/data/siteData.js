@@ -94,7 +94,7 @@ export const siteData = {
     ],
     salaahNote: {
       text: 'Working Committee Member, Technical Operations at',
-      linkText: 'Salaah — The Mentor Community',
+      linkText: 'Salaah- The Mentor Community',
       url: 'https://salaahcommunity.in',
       suffix: '(ABES Engineering College). Custom CSS components, directory maintenance, and motion polish.',
     },

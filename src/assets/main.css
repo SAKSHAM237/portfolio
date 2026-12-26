@@ -12,7 +12,7 @@
   --color-muted: #a6b4aa;
   --color-algae: #8ea896;
   --color-algae-bright: #b4cbb9;
-  --color-line: rgba(142, 168, 150, 0.22);
+  --color-line: rgba(142, 168, 150, 0.08);
   --font-display: "Space Grotesk", "MiSans VF", "Roboto", system-ui, sans-serif;
   --font-main: "MiSans VF", "Roboto", "Space Grotesk", system-ui, sans-serif;
   --font-secondary: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -122,8 +122,8 @@ html.is-holding * {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border: 1px solid rgba(142, 168, 150, 0.52);
-  background: #0c120e;
+  border: 1px solid rgba(142, 168, 150, 0.16);
+  background: rgba(14, 21, 16, 0.55);
   color: var(--color-white);
   font-family: var(--font-main);
   font-size: 13px;
@@ -132,13 +132,13 @@ html.is-holding * {
   line-height: 1;
   padding: 0.78rem 1.15rem;
   border-radius: 6px;
-  box-shadow: 0 0 0 1px rgba(6, 9, 7, 0.9), 0 6px 20px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.32);
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .ui-btn:hover {
-  background: #18251c;
-  border-color: rgba(180, 203, 185, 0.95);
+  background: rgba(24, 37, 28, 0.78);
+  border-color: rgba(180, 203, 185, 0.34);
   transform: translateY(-1px);
 }
 
@@ -170,13 +170,13 @@ button:focus-visible {
 /* Keep NO z-index and NO backdrop-filter on .card-panel so child buttons escape above the z-9000 black hole! */
 .card-panel {
   position: relative;
-  background: rgba(9, 14, 11, 0.78);
-  border: 1px solid var(--color-line);
+  background: linear-gradient(180deg, rgba(14, 21, 16, 0.48) 0%, rgba(8, 12, 9, 0.24) 100%);
+  border: 1px solid rgba(142, 168, 150, 0.07);
   border-radius: 10px;
-  transition: border-color 0.25s ease, background-color 0.25s ease;
+  transition: border-color 0.25s ease, background 0.25s ease;
 }
 
 .card-panel:hover {
-  border-color: rgba(142, 168, 150, 0.48);
-  background: rgba(12, 19, 15, 0.86);
+  border-color: rgba(142, 168, 150, 0.16);
+  background: linear-gradient(180deg, rgba(16, 25, 19, 0.58) 0%, rgba(10, 15, 12, 0.34) 100%);
 }
