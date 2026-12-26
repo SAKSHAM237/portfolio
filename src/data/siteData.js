@@ -5,7 +5,8 @@ export const siteData = {
     handle: 'SAKSHAM237',
     location: 'Delhi-NCR, India',
     coords: '28°38′00″ N · 77°27′00″ E',
-    email: 'saksham@saksham.software',
+    email: '237saksham@gmail.com',
+    secondaryEmail: '1973sandeepsharma@gmail.com',
     status: 'B.Tech CSE-DS ’29 · ABESEC',
   },
   nav: [

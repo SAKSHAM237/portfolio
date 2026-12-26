@@ -10,17 +10,17 @@ const props = defineProps({
 
 const emit = defineEmits(['navigate'])
 const indiaTime = ref('')
-const copied = ref(false)
+const copiedEmail = ref('')
 let timer = null
 let resetTimer = null
 
-async function copyEmail() {
+async function copyEmail(value) {
   try {
-    await navigator.clipboard.writeText(props.brand.email)
-    copied.value = true
+    await navigator.clipboard.writeText(value)
+    copiedEmail.value = value
     if (resetTimer) clearTimeout(resetTimer)
     resetTimer = setTimeout(() => {
-      copied.value = false
+      copiedEmail.value = ''
     }, 2000)
   } catch (err) {
     console.warn('Copy failed', err)
@@ -58,9 +58,17 @@ onUnmounted(() => {
           <button
             type="button"
             class="ui-btn ui-btn-primary w-full custom-desktop:w-auto"
-            @click="copyEmail"
+            @click="copyEmail(brand.email)"
           >
-            <span>{{ copied ? 'Email Copied ✓' : brand.email }}</span>
+            <span>{{ copiedEmail === brand.email ? 'Primary Email Copied ✓' : brand.email }}</span>
+          </button>
+          <button
+            v-if="brand.secondaryEmail"
+            type="button"
+            class="ui-btn w-full custom-desktop:w-auto"
+            @click="copyEmail(brand.secondaryEmail)"
+          >
+            <span>{{ copiedEmail === brand.secondaryEmail ? 'Secondary Email Copied ✓' : brand.secondaryEmail }}</span>
           </button>
           <a :href="`mailto:${brand.email}`" class="ui-btn w-full custom-desktop:w-auto">
             Open Mail App
