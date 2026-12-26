@@ -3,7 +3,7 @@ export const siteData = {
     name: 'Saksham Sharma',
     short: 'SAKSHAM',
     handle: 'SAKSHAM237',
-    location: 'Delhi-NCR, India',
+    location: 'Delhi NCR, India',
     coords: '28°38′00″ N · 77°27′00″ E',
     email: '237saksham@gmail.com',
     status: 'B.Tech CSE-DS ’29 · ABESEC',
@@ -23,7 +23,7 @@ export const siteData = {
     titleLine1: 'Saksham',
     titleLine2: 'Sharma',
     summary:
-      'Second-year undergrad at ABES Engineering College building Python FastAPI backends, React interfaces, C++ DSA fundamentals, and structured AI-assisted workflows.',
+      'Second-year undergrad at ABES Engineering College building Python FastAPI backends, React interfaces, C++ DSA fundamentals, and structured AI workflows.',
     metrics: [
       { value: '8.65', label: 'Year 1\nCGPA' },
       { value: '1,592', label: 'CodeChef\nrating' },
@@ -35,8 +35,8 @@ export const siteData = {
     label: '01 / Approach',
     heading: 'Built from first principles. Engineered with intent.',
     paragraphs: [
-      'I am a second-year B.Tech Computer Science (Data Science) student in Delhi-NCR focused on strong engineering fundamentals over buzzword stuffing. My core direction pairs Python backends with React interfaces, backed by consistent problem solving in C++.',
-      'Outside coursework, I contribute to Technical Operations at Salaah — ABESEC’s student-alumni mentor community — and keep an active curiosity in astrophysics, celestial mechanics, and mathematical computing.',
+      'I am a second-year B.Tech Computer Science (Data Science) student in Delhi NCR focused on strong engineering fundamentals over buzzword stuffing. My core direction pairs Python backends with React interfaces, backed by consistent problem solving in C++.',
+      'Outside coursework, I contribute to Technical Operations at Salaah (ABESEC’s student & alumni mentor community) and keep an active curiosity in astrophysics, celestial mechanics, and mathematical computing.',
     ],
     capabilities: [
       {
@@ -57,13 +57,13 @@ export const siteData = {
       {
         index: 'D',
         title: 'AI Prompting & Workflows',
-        detail: 'Structured prompt engineering, context-grounded specifications, multi-step AI-assisted debugging, and agentic development pipelines.',
+        detail: 'Structured prompt engineering, grounded specifications, iterative AI debugging, and agentic development pipelines.',
       },
     ],
   },
   stack: {
     label: '02 / Tech & Coursework',
-    heading: 'Tools I use cleanly today — and fundamentals I’m sharpening.',
+    heading: 'Tools I use cleanly today, and fundamentals I’m sharpening.',
     groups: [
       {
         title: 'Core Languages & Web',
@@ -138,7 +138,7 @@ export const siteData = {
       year: '2026',
       role: 'Tech Ops · Production',
       summary:
-        'Official student-alumni mentorship platform for ABES Engineering College. Maintained with custom CSS hover components, member directory updates, and motion polish.',
+        'Official student and alumni mentorship platform for ABES Engineering College. Maintained with custom CSS hover components, member directory updates, and motion polish.',
       scopeNote: 'Live production website maintained with the Salaah Technical Operations team.',
       tags: ['React', 'Sanity CMS', 'CSS', 'Git'],
       signal: 'Production · Mentor Platform',
@@ -161,13 +161,13 @@ export const siteData = {
     },
     {
       label: 'Certifications',
-      headline: 'NPTEL Top 2% — Python for Data Science',
+      headline: 'NPTEL Top 2% · Python for Data Science',
       detail: 'NPTEL Intro to Astrophysical Fluids · HCLTech Career Shaper (Data & Cyber Analyst) · Infosys Springboard ReactJS · NASSCOM EDA.',
     },
     {
       label: 'Active R&D',
       headline: 'Language Spec (WIP) & Algorithms',
-      detail: 'Designing a custom language spec (numeric/boolean primitives, tetration/bitwise ops, parent-scope syntax). Next NPTEL targets: Algorithms & DBMS.',
+      detail: 'Designing a custom language spec (numeric and boolean primitives, tetration/bitwise ops, parent scope syntax). Next NPTEL targets: Algorithms & DBMS.',
     },
   ],
   footer: {
