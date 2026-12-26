@@ -31,7 +31,7 @@ defineProps({
                 <span class="bh-atom">{{ project.index }}</span>
                 <span class="bh-atom opacity-40">/</span>
                 <span class="bh-atom">{{ project.year }}</span>
-                <span class="bh-atom px-2 py-0.5 rounded border border-[#8ea896]/[0.12] bg-[#0c120e]/45 text-[#b4cbb9]">
+                <span class="bh-atom px-2 py-0.5 rounded border border-[#8ea896]/[0.12] bg-black/[0.08] text-[#b4cbb9]">
                   {{ project.role }}
                 </span>
               </div>
@@ -54,7 +54,7 @@ defineProps({
                 <li
                   v-for="tag in project.tags"
                   :key="tag"
-                  class="px-2 py-0.5 rounded bg-[#142018]/65 border border-[#8ea896]/[0.08] font-[var(--font-secondary)] text-[10.5px] text-[#c8d8cc]"
+                  class="px-2 py-0.5 rounded bg-[#142018]/[0.08] border border-[#8ea896]/[0.08] font-[var(--font-secondary)] text-[10.5px] text-[#c8d8cc]"
                 >
                   {{ tag }}
                 </li>

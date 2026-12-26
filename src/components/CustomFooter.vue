@@ -70,10 +70,6 @@ onUnmounted(() => {
           >
             <span>{{ copiedEmail === brand.secondaryEmail ? 'Secondary Email Copied ✓' : brand.secondaryEmail }}</span>
           </button>
-          <a :href="`mailto:${brand.email}`" class="ui-btn w-full custom-desktop:w-auto">
-            Open Mail App
-            <span aria-hidden="true">↗</span>
-          </a>
         </div>
       </div>
 

@@ -19,7 +19,6 @@ export const siteData = {
   socials: [
     { text: 'GitHub', url: 'https://github.com/SAKSHAM237' },
     { text: 'LinkedIn', url: 'https://www.linkedin.com/in/saksham237' },
-    { text: 'Kaggle', url: 'https://www.kaggle.com/saksham237' },
   ],
   hero: {
     eyebrow: 'Software Developer · CSE (Data Science)',
@@ -162,7 +161,7 @@ export const siteData = {
     {
       label: 'Competitive Programming',
       headline: 'CodeChef 1,592 · 150–200+ LeetCode',
-      detail: '50+ day streaks on LeetCode & CodeChef · Original problem submitted (Prime-Composite Tic-Tac-Toe) · Kaggle Community Competitor & Pandas Cert.',
+      detail: '50+ day streaks on LeetCode & CodeChef · Original problem submitted (Prime-Composite Tic-Tac-Toe).',
     },
     {
       label: 'Certifications',

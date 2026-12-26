@@ -11,7 +11,7 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.1-06B6D4?logo=tailwindcss&logoColor=white)
 ![GSAP](https://img.shields.io/badge/GSAP-3.15-88CE02?logo=greensock&logoColor=white)
 
-[GitHub](https://github.com/SAKSHAM237) · [LinkedIn](https://www.linkedin.com/in/saksham237) · [Kaggle](https://www.kaggle.com/saksham237) · [Email](mailto:237saksham@gmail.com) · [Secondary Email](mailto:1973sandeepsharma@gmail.com)
+[GitHub](https://github.com/SAKSHAM237) · [LinkedIn](https://www.linkedin.com/in/saksham237) · [Email](mailto:237saksham@gmail.com) · [Secondary Email](mailto:1973sandeepsharma@gmail.com)
 
 </div>
 

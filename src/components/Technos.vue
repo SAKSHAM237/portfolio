@@ -59,7 +59,7 @@ onUnmounted(() => {
           </div>
           <div
             ref="dialRef"
-            class="w-12 h-12 rounded-full border border-[#8ea896]/[0.12] bg-[#0b110d]/55 flex items-center justify-center"
+            class="w-12 h-12 rounded-full border border-[#8ea896]/[0.12] bg-black/[0.08] flex items-center justify-center"
             aria-hidden="true"
           >
             <svg ref="needleRef" width="28" height="28" viewBox="0 0 28 28" fill="none">
@@ -84,7 +84,7 @@ onUnmounted(() => {
             <li
               v-for="item in group.items"
               :key="item"
-              class="px-2.5 py-1 rounded border border-[#8ea896]/[0.10] bg-[#0e1611]/55 text-[12.5px] leading-[1.2] tracking-[-0.01em] text-[#dce5de]"
+              class="px-2.5 py-1 rounded border border-[#8ea896]/[0.10] bg-[#0e1611]/[0.08] text-[12.5px] leading-[1.2] tracking-[-0.01em] text-[#dce5de]"
             >
               {{ item }}
             </li>

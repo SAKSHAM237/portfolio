@@ -4,6 +4,30 @@
 @custom-variant custom-desktop (@media (width >= 1120px));
 @custom-variant custom-touchable (@media (hover: none) and (pointer: coarse));
 
+@font-face {
+  font-family: "Haribaico Script";
+  src: url("/fonts/HaribaicoScript.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Matcha Winter";
+  src: url("/fonts/MatchaWinter.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "The Chronicles";
+  src: url("/fonts/TheChronicles.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --color-black: #000000;
   --color-surface: #050706;
@@ -13,8 +37,9 @@
   --color-algae: #8ea896;
   --color-algae-bright: #b4cbb9;
   --color-line: rgba(142, 168, 150, 0.08);
-  --font-display: "Space Grotesk", "MiSans VF", "Roboto", system-ui, sans-serif;
-  --font-main: "MiSans VF", "Roboto", "Space Grotesk", system-ui, sans-serif;
+  --font-display: "The Chronicles", "Matcha Winter", "Space Grotesk", system-ui, sans-serif;
+  --font-script: "Haribaico Script", cursive;
+  --font-main: "Matcha Winter", "The Chronicles", "MiSans VF", "Roboto", system-ui, sans-serif;
   --font-secondary: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -174,7 +199,7 @@ button:focus-visible {
 /* Keep NO z-index and NO backdrop-filter on .card-panel so child buttons escape above the z-9000 black hole! */
 .card-panel {
   position: relative;
-  background: linear-gradient(180deg, rgba(6, 9, 7, 0.52) 0%, rgba(0, 0, 0, 0.68) 100%);
+  background: rgba(8, 12, 9, 0.08);
   border: 1px solid rgba(142, 168, 150, 0.07);
   border-radius: 10px;
   transition: border-color 0.25s ease, background 0.25s ease;
@@ -182,5 +207,5 @@ button:focus-visible {
 
 .card-panel:hover {
   border-color: rgba(142, 168, 150, 0.16);
-  background: linear-gradient(180deg, rgba(10, 15, 11, 0.62) 0%, rgba(0, 0, 0, 0.78) 100%);
+  background: rgba(12, 19, 15, 0.1);
 }
