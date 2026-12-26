@@ -71,14 +71,6 @@ function go(href) {
         <span class="hidden custom-desktop:inline-block font-[var(--font-secondary)] text-[11px] text-[#8ea896]">
           {{ scrollPercent }}%
         </span>
-        <button
-          type="button"
-          class="hidden custom-touchable:inline-flex items-center justify-center px-2.5 py-1.5 rounded-md border border-[#8ea896]/[0.14] text-[11px] font-[var(--font-secondary)] text-[#edf1ed] bg-[#0c120e]/80"
-          aria-label="Toggle canvas tone"
-          @click="emit('switchMode')"
-        >
-          {{ mode === 0 ? 'Dark' : 'Deep' }}
-        </button>
         <a :href="`mailto:${brand.email}`" class="ui-btn !py-2 !px-3.5 !text-[12px]">
           Contact
         </a>

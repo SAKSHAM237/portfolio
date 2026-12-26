@@ -54,8 +54,8 @@ onUnmounted(() => {
 
         <div class="flex items-center gap-3.5 shrink-0">
           <div class="text-right font-[var(--font-secondary)] text-[10.5px] leading-[1.35] text-[#8ea896]">
-            <div class="bh-atom">GHAZIABAD / NCR</div>
-            <div class="bh-atom">{{ coords }}</div>
+            <span class="bh-atom">GHAZIABAD / NCR · </span>
+            <span class="bh-atom">{{ coords }}</span>
           </div>
           <div
             ref="dialRef"

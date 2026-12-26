@@ -76,7 +76,7 @@ defineProps({
         </article>
       </div>
 
-      <div id="credentials" class="pt-24 mt-16 border-t border-[#8ea896]/[0.07]">
+      <section id="credentials" class="pt-24 mt-16 border-t border-[#8ea896]/[0.07]">
         <div class="mb-10">
           <div class="mono-label mb-4">{{ credentialsLabel }}</div>
           <h2 class="font-[var(--font-display)] font-medium text-[clamp(1.9rem,3.2vw,2.6rem)] tracking-[-0.04em] leading-[1.0] text-[#edf1ed] max-w-[18ch]">
@@ -99,7 +99,7 @@ defineProps({
             </p>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   </section>
 </template>
