@@ -31,7 +31,7 @@ onMounted(() => {
   indiaTime.value = formatIndiaTime()
   timer = setInterval(() => {
     indiaTime.value = formatIndiaTime()
-  }, 15000)
+  }, 1000)
 })
 
 onUnmounted(() => {
