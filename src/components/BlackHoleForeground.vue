@@ -2,6 +2,7 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 import gsap from 'gsap'
 import { blackHoleState } from '../utils/blackHoleState'
+import { themeState } from '../utils/themeCycle'
 
 const canvasRef = ref(null)
 let ctx = null
@@ -145,8 +146,12 @@ function tick() {
 
     if (td.isLightWisp) {
       const alpha = (0.28 + speedNorm * 0.24) * e
-      lg.addColorStop(0, 'rgba(220, 232, 255, 0)')
-      lg.addColorStop(0.55, `rgba(210, 224, 245, ${(alpha * 0.55).toFixed(3)})`)
+      const [ar, ag, ab] = themeState.accentBright
+      const wr = Math.round(ar * 0.65 + 255 * 0.35)
+      const wg = Math.round(ag * 0.65 + 255 * 0.35)
+      const wb = Math.round(ab * 0.65 + 255 * 0.35)
+      lg.addColorStop(0, `rgba(${wr}, ${wg}, ${wb}, 0)`)
+      lg.addColorStop(0.55, `rgba(${wr}, ${wg}, ${wb}, ${(alpha * 0.55).toFixed(3)})`)
       lg.addColorStop(0.88, `rgba(255, 255, 255, ${alpha.toFixed(3)})`)
       lg.addColorStop(1, 'rgba(0, 0, 0, 0)')
       ctx.lineWidth = td.width * 0.75 * e
@@ -185,7 +190,11 @@ function tick() {
     const ratio = Math.max(0, Math.min(1, (p.radius - hR * 0.55) / Math.max(1, sR * 1.25 - hR * 0.55)))
     const fadeIn = Math.min(1, (1 - ratio) * 4.5)
     // Bright flecks at the rim darken toward black right as they cross the event horizon
-    const luma = Math.round(255 * Math.pow(ratio, 0.7) * p.shade)
+    const scale = Math.pow(ratio, 0.7) * p.shade
+    const [tr, tg, tb] = themeState.accentBright
+    const pr = Math.round((tr * 0.45 + 255 * 0.55) * scale)
+    const pg = Math.round((tg * 0.45 + 255 * 0.55) * scale)
+    const pb = Math.round((tb * 0.45 + 255 * 0.55) * scale)
     const alpha = fadeIn * Math.min(1, e * 1.15) * (0.18 + (1 - ratio) * 0.72)
 
     const x0 = Math.cos(oldA) * oldR
@@ -193,7 +202,7 @@ function tick() {
     const x1 = Math.cos(p.angle) * p.radius
     const y1 = Math.sin(p.angle) * p.radius
 
-    ctx.strokeStyle = `rgba(${luma}, ${luma}, ${Math.min(255, luma + 12)}, ${alpha.toFixed(3)})`
+    ctx.strokeStyle = `rgba(${pr}, ${pg}, ${pb}, ${alpha.toFixed(3)})`
     ctx.lineWidth = p.size * (0.55 + (1 - ratio) * 0.65)
     ctx.lineCap = 'round'
     ctx.beginPath()
@@ -206,9 +215,13 @@ function tick() {
   const ringR = hR * 1.09
   const ringGlow = ctx.createRadialGradient(0, 0, hR * 0.96, 0, 0, hR * 1.82)
   const rimAlpha = (0.48 + speedNorm * 0.28) * e
+  const [ar, ag, ab] = themeState.accentBright
+  const rr = Math.round(ar * 0.72 + 255 * 0.28)
+  const rg = Math.round(ag * 0.72 + 255 * 0.28)
+  const rb = Math.round(ab * 0.72 + 255 * 0.28)
   ringGlow.addColorStop(0, 'rgba(0, 0, 0, 0)')
   ringGlow.addColorStop(0.22, `rgba(255, 255, 255, ${(rimAlpha * 0.92).toFixed(3)})`)
-  ringGlow.addColorStop(0.42, `rgba(186, 208, 255, ${(rimAlpha * 0.4).toFixed(3)})`)
+  ringGlow.addColorStop(0.42, `rgba(${rr}, ${rg}, ${rb}, ${(rimAlpha * 0.42).toFixed(3)})`)
   ringGlow.addColorStop(0.75, 'rgba(0, 0, 0, 0)')
   ringGlow.addColorStop(1, 'rgba(0, 0, 0, 0)')
   ctx.fillStyle = ringGlow

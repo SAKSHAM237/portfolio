@@ -42,30 +42,30 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section id="stack" ref="sectionEl" class="relative py-20 custom-tab:py-28 border-t border-[#8ea896]/[0.07]">
+  <section id="stack" ref="sectionEl" class="relative py-20 custom-tab:py-28 border-t border-[rgba(var(--theme-accent-rgb),0.08)]">
     <div class="section-shell">
       <div class="flex flex-col custom-desktop:flex-row custom-desktop:items-end justify-between gap-6 mb-12">
         <div>
           <div class="mono-label mb-4">{{ stack.label }}</div>
-          <h2 class="font-[var(--font-display)] font-medium text-[clamp(2rem,3.6vw,3rem)] tracking-[-0.04em] leading-[1.0] text-[#edf1ed] max-w-[18ch]">
+          <h2 class="font-display font-medium text-[clamp(2rem,3.6vw,3rem)] tracking-[-0.04em] leading-[1.0] text-[var(--theme-white)] max-w-[18ch]">
             {{ stack.heading }}
           </h2>
         </div>
 
         <div class="flex items-center gap-3.5 shrink-0">
-          <div class="text-right font-[var(--font-secondary)] text-[10.5px] leading-[1.35] text-[#8ea896]">
+          <div class="text-right font-secondary text-[10.5px] leading-[1.35] text-[var(--theme-accent)]">
             <span class="bh-atom">GHAZIABAD / NCR · </span>
             <span class="bh-atom">{{ coords }}</span>
           </div>
           <div
             ref="dialRef"
-            class="w-12 h-12 rounded-full border border-[#8ea896]/[0.12] bg-black/[0.08] flex items-center justify-center"
+            class="w-12 h-12 rounded-full border border-[rgba(var(--theme-accent-rgb),0.14)] bg-black/[0.18] flex items-center justify-center"
             aria-hidden="true"
           >
             <svg ref="needleRef" width="28" height="28" viewBox="0 0 28 28" fill="none">
-              <circle cx="14" cy="14" r="11" stroke="#8ea896" stroke-opacity="0.35" />
-              <line x1="14" y1="3" x2="14" y2="14" stroke="#edf1ed" stroke-width="1.6" stroke-linecap="round" />
-              <circle cx="14" cy="14" r="2" fill="#8ea896" />
+              <circle cx="14" cy="14" r="11" stroke="var(--theme-accent)" stroke-opacity="0.35" />
+              <line x1="14" y1="3" x2="14" y2="14" stroke="var(--theme-white)" stroke-width="1.6" stroke-linecap="round" />
+              <circle cx="14" cy="14" r="2" fill="var(--theme-accent)" />
             </svg>
           </div>
         </div>
@@ -77,45 +77,19 @@ onUnmounted(() => {
           :key="group.title"
           class="card-panel p-5 flex flex-col"
         >
-          <h3 class="font-[var(--font-secondary)] text-[11px] uppercase tracking-[0.07em] text-[#8ea896] mb-4 pb-3 border-b border-[#8ea896]/[0.08]">
+          <h3 class="font-secondary text-[11.5px] font-medium tracking-[0.02em] text-[var(--theme-accent)] mb-4 pb-3 border-b border-[rgba(var(--theme-accent-rgb),0.08)]">
             {{ group.title }}
           </h3>
           <ul class="flex flex-wrap gap-2">
             <li
               v-for="item in group.items"
               :key="item"
-              class="px-2.5 py-1 rounded border border-[#8ea896]/[0.10] bg-[#0e1611]/[0.08] text-[12.5px] leading-[1.2] tracking-[-0.01em] text-[#dce5de]"
+              class="px-2.5 py-1 rounded border border-[rgba(var(--theme-accent-rgb),0.11)] bg-[rgba(var(--theme-surface-rgb),0.16)] text-[12.5px] leading-[1.2] tracking-[-0.01em] text-[var(--theme-body-soft)]"
             >
               {{ item }}
             </li>
           </ul>
         </div>
-      </div>
-
-      <div class="card-panel mt-5 p-5 flex flex-col custom-tab:flex-row custom-tab:items-center justify-between gap-4">
-        <p class="text-[14px] leading-[1.55] text-[#c2cec5]">
-          <span class="bh-atom">{{ stack.salaahNote.text }}</span>
-          {{ ' ' }}
-          <a
-            :href="stack.salaahNote.url"
-            target="_blank"
-            rel="noreferrer"
-            class="text-[#edf1ed] underline underline-offset-4 decoration-[#8ea896]/60 hover:decoration-[#edf1ed] transition-colors"
-          >
-            {{ stack.salaahNote.linkText }}
-          </a>
-          {{ ' ' }}
-          <span class="bh-atom">{{ stack.salaahNote.suffix }}</span>
-        </p>
-        <a
-          :href="stack.salaahNote.url"
-          target="_blank"
-          rel="noreferrer"
-          class="ui-btn shrink-0"
-        >
-          salaahcommunity.in
-          <span aria-hidden="true">↗</span>
-        </a>
       </div>
     </div>
   </section>

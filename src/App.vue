@@ -7,6 +7,7 @@ import { siteData } from './data/siteData'
 import { isTouchDevice, prefersReducedMotion, useViewportAndMouse } from './utils/env'
 import { startBlackHoleState, stopBlackHoleState } from './utils/blackHoleState'
 import { startBlackHolePull } from './utils/useBlackHolePull'
+import { startThemeCycle, stopThemeCycle } from './utils/themeCycle'
 
 import BlackHoleForeground from './components/BlackHoleForeground.vue'
 import AnimatedCursor from './components/AnimatedCursor.vue'
@@ -75,6 +76,7 @@ function onModeChange(newMode) {
 
 onMounted(() => {
   touch.value = isTouchDevice()
+  startThemeCycle()
   startBlackHoleState()
   stopPull = startBlackHolePull()
   bindHoverListeners()
@@ -90,6 +92,7 @@ onUnmounted(() => {
   gsap.ticker.remove(rafLenis)
   stopPull?.()
   stopBlackHoleState()
+  stopThemeCycle()
   lenis.value?.destroy()
   abortCtrl.abort()
 })

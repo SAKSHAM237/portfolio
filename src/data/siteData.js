@@ -6,15 +6,13 @@ export const siteData = {
     location: 'Delhi-NCR, India',
     coords: '28°38′00″ N · 77°27′00″ E',
     email: '237saksham@gmail.com',
-    secondaryEmail: '1973sandeepsharma@gmail.com',
     status: 'B.Tech CSE-DS ’29 · ABESEC',
   },
   nav: [
-    { label: 'Work', href: '#work' },
     { label: 'About', href: '#about' },
     { label: 'Stack', href: '#stack' },
+    { label: 'Work', href: '#work' },
     { label: 'Signal', href: '#credentials' },
-    { label: 'Contact', href: '#contact' },
   ],
   socials: [
     { text: 'GitHub', url: 'https://github.com/SAKSHAM237' },
@@ -30,12 +28,12 @@ export const siteData = {
       { value: '8.65', label: 'Year 1\nCGPA' },
       { value: '1,592', label: 'CodeChef\nrating' },
       { value: 'Top 2%', label: 'NPTEL Python\nData Science' },
-      { value: '243+', label: 'Commits on\nkey repos' },
+      { value: '700+', label: 'Total\ncontributions' },
     ],
   },
   about: {
     label: '01 / Approach',
-    heading: 'Built from first principles. Honest about scope.',
+    heading: 'Built from first principles. Engineered with intent.',
     paragraphs: [
       'I am a second-year B.Tech Computer Science (Data Science) student in Delhi-NCR focused on strong engineering fundamentals over buzzword stuffing. My core direction pairs Python backends with React interfaces, backed by consistent problem solving in C++.',
       'Outside coursework, I contribute to Technical Operations at Salaah — ABESEC’s student-alumni mentor community — and keep an active curiosity in astrophysics, celestial mechanics, and mathematical computing.',
@@ -54,7 +52,7 @@ export const siteData = {
       {
         index: 'C',
         title: 'C++ DSA & Systems',
-        detail: 'Balanced trees (AVL, RB, B/B+, Trie), recursion & Master Theorem, OOP in C++, operating systems concepts, and 150–200+ LeetCode solved.',
+        detail: 'Balanced trees (AVL, RB, B/B+, Trie), recursion & Master Theorem, OOP in C++, operating systems concepts, and 200+ LeetCode problems solved.',
       },
       {
         index: 'D',
@@ -69,7 +67,7 @@ export const siteData = {
     groups: [
       {
         title: 'Core Languages & Web',
-        items: ['C++ (DSA / OOP)', 'Python', 'JavaScript', 'React', 'HTML / CSS', 'Node.js & Express (basics)'],
+        items: ['C++ (DSA / OOP)', 'Python', 'JavaScript', 'React', 'HTML / CSS', 'Node.js & Express'],
       },
       {
         title: 'APIs, Data & Infra',
@@ -86,20 +84,14 @@ export const siteData = {
           'Operating Systems',
           'OOP in C++',
           'Data Visualization (Python)',
-          'Applied Math (25AS301)',
+          'Applied Math',
           'Discrete Markov & Chi-Square',
         ],
       },
     ],
-    salaahNote: {
-      text: 'Working Committee Member, Technical Operations at',
-      linkText: 'Salaah — The Mentor Community',
-      url: 'https://salaahcommunity.in',
-      suffix: '(ABES Engineering College). Custom CSS components, directory maintenance, and motion polish.',
-    },
   },
   projectsTitle: '03 / Selected Work',
-  projectsHeading: 'Four shipped systems, scoped honestly.',
+  projectsHeading: 'Four shipped systems, built and deployed.',
   projects: [
     {
       index: '01',
@@ -111,7 +103,8 @@ export const siteData = {
       scopeNote: 'Live at zenith.saksham.software.',
       tags: ['React', 'Node.js', 'GraphQL', 'MongoDB', 'Ephemeris'],
       signal: '60 FPS Sky Dome · Hybrid Cache',
-      link: { url: 'https://github.com/SAKSHAM237/ZENITH', text: 'GitHub' },
+      liveUrl: 'https://zenith.saksham.software',
+      githubUrl: 'https://github.com/SAKSHAM237/ZENITH',
     },
     {
       index: '02',
@@ -123,7 +116,8 @@ export const siteData = {
       scopeNote: 'Frontend uses Next.js/TS via collaboration; my direct ownership is backend & Modal deployment.',
       tags: ['FastAPI', 'Modal', 'SwinV2 XAI', 'Next.js (Collab)'],
       signal: 'Cloud XAI Refactor & Deploy',
-      link: { url: 'https://github.com/SAKSHAM237', text: 'GitHub' },
+      liveUrl: 'https://trinetra-eight-sigma.vercel.app',
+      githubUrl: 'https://github.com/SAKSHAM237/Trinetra',
     },
     {
       index: '03',
@@ -135,7 +129,8 @@ export const siteData = {
       scopeNote: 'Collaborative team build under SIH 2026.',
       tags: ['Expo React', 'FastAPI', 'PostgreSQL', 'Render', 'Vercel'],
       signal: 'Smart India Hackathon 2026',
-      link: { url: 'https://github.com/SAKSHAM237', text: 'GitHub' },
+      liveUrl: 'https://m-r-s.vercel.app',
+      githubUrl: 'https://github.com/SAKSHAM237/m-r-s',
     },
     {
       index: '04',
@@ -143,11 +138,12 @@ export const siteData = {
       year: '2026',
       role: 'Tech Ops · Production',
       summary:
-        'Official student-alumni mentorship platform for ABES Engineering College. Maintained with custom CSS hover components, member directory updates, and intro animations across 243+ key-repo commits.',
+        'Official student-alumni mentorship platform for ABES Engineering College. Maintained with custom CSS hover components, member directory updates, and motion polish.',
       scopeNote: 'Live production website maintained with the Salaah Technical Operations team.',
       tags: ['React', 'Sanity CMS', 'CSS', 'Git'],
-      signal: 'Production · 243+ Commits',
-      link: { url: 'https://salaahcommunity.in', text: 'Visit Live' },
+      signal: 'Production · Mentor Platform',
+      liveUrl: 'https://salaahcommunity.in',
+      githubUrl: 'https://github.com/SAKSHAM237/salaahcommunity.in',
     },
   ],
   credentialsLabel: '04 / Verified Signal',
@@ -160,7 +156,7 @@ export const siteData = {
     },
     {
       label: 'Competitive Programming',
-      headline: 'CodeChef 1,592 · 150–200+ LeetCode',
+      headline: 'CodeChef 1,592 · 200+ LeetCode',
       detail: '50+ day streaks on LeetCode & CodeChef · Original problem submitted (Prime-Composite Tic-Tac-Toe).',
     },
     {
@@ -176,7 +172,7 @@ export const siteData = {
   ],
   footer: {
     label: '05 / Contact',
-    heading: 'Let’s build something honest and sharp.',
+    heading: 'Let’s build something sharp and reliable.',
     note: 'Open to software engineering internships, Python/React collaborations, and interesting technical problems.',
   },
 }

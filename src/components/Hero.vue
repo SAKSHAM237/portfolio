@@ -51,23 +51,23 @@ onUnmounted(() => {
       <div class="grid grid-cols-1 custom-desktop:grid-cols-12 gap-10 custom-desktop:gap-12 items-center">
         <div class="custom-desktop:col-span-8">
           <div class="hero-reveal flex flex-wrap items-center gap-x-4 gap-y-2 mb-6">
-            <span class="bh-atom inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-[#8ea896]/[0.12] bg-black/[0.08] font-[var(--font-secondary)] text-[11px] text-[#b4cbb9]">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#8ea896]"></span>
+            <span class="bh-atom inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-[rgba(var(--theme-accent-rgb),0.14)] bg-black/[0.18] font-secondary text-[11px] text-[var(--theme-accent-bright)]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent)]"></span>
               {{ brand.status }}
             </span>
-            <span class="bh-atom font-[var(--font-secondary)] text-[11px] text-[#8ea896]">
+            <span class="bh-atom font-secondary text-[11px] text-[var(--theme-accent)]">
               {{ brand.location }} · {{ indiaTime }}
             </span>
           </div>
 
           <h1
-            class="hero-reveal font-[var(--font-display)] font-medium text-[clamp(3.3rem,10.2vw,7.6rem)] leading-[0.89] tracking-[-0.048em] text-[#edf1ed]"
+            class="hero-reveal font-display font-medium text-[clamp(3.3rem,10.2vw,7.6rem)] leading-[0.89] tracking-[-0.048em] text-[var(--theme-white)]"
           >
             <span class="block bh-atom">{{ hero.titleLine1 }}</span>
-            <span class="block bh-atom text-[#8ea896]">{{ hero.titleLine2 }}</span>
+            <span class="block bh-atom text-[var(--theme-accent)]">{{ hero.titleLine2 }}</span>
           </h1>
 
-          <p class="hero-reveal mt-6 max-w-[54ch] text-[clamp(1rem,1.4vw,1.18rem)] leading-[1.48] tracking-[-0.015em] text-[#c7d3ca]">
+          <p class="hero-reveal mt-6 max-w-[54ch] text-[clamp(1rem,1.4vw,1.18rem)] leading-[1.48] tracking-[-0.015em] text-[var(--theme-body-soft)]">
             {{ hero.summary }}
           </p>
 
@@ -99,24 +99,24 @@ onUnmounted(() => {
           <div class="card-panel p-6 w-full max-w-[330px] flex flex-col items-center text-center">
             <svg
               viewBox="0 0 240 240"
-              class="w-[184px] h-[184px] text-[#edf1ed]"
+              class="w-[184px] h-[184px] text-[var(--theme-white)]"
               fill="none"
               aria-hidden="true"
             >
-              <circle cx="120" cy="120" r="102" stroke="#8ea896" stroke-opacity="0.28" stroke-dasharray="3 5" />
-              <circle cx="120" cy="120" r="76" stroke="#8ea896" stroke-opacity="0.48" />
-              <ellipse cx="120" cy="120" rx="98" ry="30" stroke="#edf1ed" stroke-opacity="0.78" stroke-width="1.2" transform="rotate(-22 120 120)" />
-              <ellipse cx="120" cy="120" rx="68" ry="18" stroke="#8ea896" stroke-opacity="0.65" stroke-width="1" transform="rotate(34 120 120)" />
-              <line x1="120" y1="12" x2="120" y2="228" stroke="#8ea896" stroke-opacity="0.16" />
-              <line x1="12" y1="120" x2="228" y2="120" stroke="#8ea896" stroke-opacity="0.16" />
-              <circle cx="120" cy="120" r="24" fill="#060907" stroke="#edf1ed" stroke-width="1.5" />
-              <circle cx="187" cy="92" r="3.5" fill="#b4cbb9" />
-              <circle cx="67" cy="156" r="2.5" fill="#8ea896" />
-              <text x="120" y="218" text-anchor="middle" fill="#8ea896" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.2">
+              <circle cx="120" cy="120" r="102" stroke="var(--theme-accent)" stroke-opacity="0.28" stroke-dasharray="3 5" />
+              <circle cx="120" cy="120" r="76" stroke="var(--theme-accent)" stroke-opacity="0.48" />
+              <ellipse cx="120" cy="120" rx="98" ry="30" stroke="var(--theme-white)" stroke-opacity="0.78" stroke-width="1.2" transform="rotate(-22 120 120)" />
+              <ellipse cx="120" cy="120" rx="68" ry="18" stroke="var(--theme-accent)" stroke-opacity="0.65" stroke-width="1" transform="rotate(34 120 120)" />
+              <line x1="120" y1="12" x2="120" y2="228" stroke="var(--theme-accent)" stroke-opacity="0.16" />
+              <line x1="12" y1="120" x2="228" y2="120" stroke="var(--theme-accent)" stroke-opacity="0.16" />
+              <circle cx="120" cy="120" r="24" fill="var(--theme-surface)" stroke="var(--theme-white)" stroke-width="1.5" />
+              <circle cx="187" cy="92" r="3.5" fill="var(--theme-accent-bright)" />
+              <circle cx="67" cy="156" r="2.5" fill="var(--theme-accent)" />
+              <text x="120" y="218" text-anchor="middle" fill="var(--theme-accent)" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.2">
                 rₛ = 2GM / c²
               </text>
             </svg>
-            <div class="w-full pt-4 mt-4 border-t border-[#8ea896]/[0.08] flex justify-between font-[var(--font-secondary)] text-[10.5px] text-[#a6b4aa] uppercase tracking-[0.06em]">
+            <div class="w-full pt-4 mt-4 border-t border-[rgba(var(--theme-accent-rgb),0.08)] flex justify-between font-secondary text-[10.5px] text-[var(--theme-muted)] uppercase tracking-[0.06em]">
               <span class="bh-atom">Python · React · C++</span>
               <span class="bh-atom">AI Workflows</span>
             </div>
@@ -124,12 +124,12 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <div class="hero-reveal mt-12 pt-6 border-t border-[#8ea896]/[0.08] grid grid-cols-2 custom-tab:grid-cols-4 gap-6">
+      <div class="hero-reveal mt-12 pt-6 border-t border-[rgba(var(--theme-accent-rgb),0.08)] grid grid-cols-2 custom-tab:grid-cols-4 gap-6">
         <div v-for="metric in hero.metrics" :key="metric.value" class="flex flex-col gap-1">
-          <div class="bh-atom font-[var(--font-display)] text-[clamp(1.6rem,2.6vw,2.2rem)] font-medium tracking-[-0.035em] text-[#edf1ed] leading-none">
+          <div class="bh-atom font-display text-[clamp(1.6rem,2.6vw,2.2rem)] font-medium tracking-[-0.035em] text-[var(--theme-white)] leading-none">
             {{ metric.value }}
           </div>
-          <div class="bh-atom font-[var(--font-secondary)] text-[11px] leading-[1.2] text-[#8ea896] whitespace-pre-line max-w-[14ch]">
+          <div class="bh-atom font-secondary text-[11px] leading-[1.2] text-[var(--theme-accent)] whitespace-pre-line max-w-[14ch]">
             {{ metric.label }}
           </div>
         </div>

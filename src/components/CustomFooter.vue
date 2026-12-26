@@ -11,8 +11,10 @@ const props = defineProps({
 const emit = defineEmits(['navigate'])
 const indiaTime = ref('')
 const copiedEmail = ref('')
+const resumeState = ref('idle')
 let timer = null
 let resetTimer = null
+let resumeTimer = null
 
 async function copyEmail(value) {
   try {
@@ -27,6 +29,31 @@ async function copyEmail(value) {
   }
 }
 
+async function openResume() {
+  if (resumeState.value === 'loading') return
+  resumeState.value = 'loading'
+  if (resumeTimer) clearTimeout(resumeTimer)
+  try {
+    const res = await fetch('/resume.pdf', { method: 'HEAD', cache: 'no-store' })
+    const contentType = res.headers.get('content-type')?.toLowerCase() || ''
+    if (!res.ok || contentType.includes('text/html')) {
+      throw new Error('Resume PDF unavailable')
+    }
+    const link = document.createElement('a')
+    link.href = '/resume.pdf'
+    link.download = 'Saksham_Sharma_Resume.pdf'
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    resumeState.value = 'idle'
+  } catch {
+    resumeState.value = 'error'
+    resumeTimer = setTimeout(() => {
+      resumeState.value = 'idle'
+    }, 2500)
+  }
+}
+
 onMounted(() => {
   indiaTime.value = formatIndiaTime()
   timer = setInterval(() => {
@@ -37,19 +64,20 @@ onMounted(() => {
 onUnmounted(() => {
   if (timer) clearInterval(timer)
   if (resetTimer) clearTimeout(resetTimer)
+  if (resumeTimer) clearTimeout(resumeTimer)
 })
 </script>
 
 <template>
-  <footer id="contact" class="relative border-t border-[#8ea896]/[0.07] bg-black/80">
+  <footer id="contact" class="relative border-t border-[rgba(var(--theme-accent-rgb),0.08)] bg-black/85">
     <div class="section-shell py-20 custom-tab:py-24">
-      <div class="grid grid-cols-1 custom-desktop:grid-cols-12 gap-10 items-end pb-14 border-b border-[#8ea896]/[0.07]">
+      <div class="grid grid-cols-1 custom-desktop:grid-cols-12 gap-10 items-end pb-14 border-b border-[rgba(var(--theme-accent-rgb),0.08)]">
         <div class="custom-desktop:col-span-8">
           <div class="mono-label mb-4">{{ footer.label }}</div>
-          <h2 class="font-[var(--font-display)] font-medium text-[clamp(2.2rem,5.4vw,4.4rem)] tracking-[-0.045em] leading-[0.95] text-[#edf1ed] max-w-[14ch]">
+          <h2 class="font-display font-medium text-[clamp(2.2rem,5.4vw,4.4rem)] tracking-[-0.045em] leading-[0.95] text-[var(--theme-white)] max-w-[14ch]">
             {{ footer.heading }}
           </h2>
-          <p class="mt-5 text-[15px] leading-[1.55] text-[#a6b4aa] max-w-[50ch]">
+          <p class="mt-5 text-[15px] leading-[1.55] text-[var(--theme-muted)] max-w-[50ch]">
             {{ footer.note }}
           </p>
         </div>
@@ -60,15 +88,23 @@ onUnmounted(() => {
             class="ui-btn ui-btn-primary w-full custom-desktop:w-auto"
             @click="copyEmail(brand.email)"
           >
-            <span>{{ copiedEmail === brand.email ? 'Primary Email Copied ✓' : brand.email }}</span>
+            <span>{{ copiedEmail === brand.email ? 'Email Copied ✓' : brand.email }}</span>
           </button>
           <button
-            v-if="brand.secondaryEmail"
             type="button"
             class="ui-btn w-full custom-desktop:w-auto"
-            @click="copyEmail(brand.secondaryEmail)"
+            :disabled="resumeState === 'loading'"
+            @click="openResume"
           >
-            <span>{{ copiedEmail === brand.secondaryEmail ? 'Secondary Email Copied ✓' : brand.secondaryEmail }}</span>
+            <span>
+              {{
+                resumeState === 'loading'
+                  ? 'Loading Resume…'
+                  : resumeState === 'error'
+                    ? "Can't load"
+                    : 'Resume PDF'
+              }}
+            </span>
           </button>
         </div>
       </div>
@@ -95,7 +131,7 @@ onUnmounted(() => {
           </button>
         </div>
 
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 font-[var(--font-secondary)] text-[11px] text-[#8ea896]">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 font-secondary text-[11px] text-[var(--theme-accent)]">
           <span>{{ brand.location }} · {{ indiaTime }}</span>
           <span>© 2026 {{ brand.name }}</span>
         </div>

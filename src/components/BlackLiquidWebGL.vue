@@ -9,6 +9,7 @@ import {
   setShockwaveHandler,
 } from '../utils/env'
 import { blackHoleState } from '../utils/blackHoleState'
+import { themeState } from '../utils/themeCycle'
 
 const props = defineProps({
   win: { type: Object, required: true },
@@ -75,8 +76,11 @@ const displayUniforms = {
   iMouse: { value: new THREE.Vector4() },
   iHold: { value: 0 },
   iGlitch: { value: 0 },
-  iGlitchColor: { value: new THREE.Color(0x253329) },
+  iGlitchColor: { value: new THREE.Vector3(0.15, 0.18, 0.06) },
   iGlitchColorAmt: { value: 0.6 },
+  iThemeDeep: { value: new THREE.Vector3(...themeState.deepNorm) },
+  iThemeAccent: { value: new THREE.Vector3(...themeState.accentNorm) },
+  iThemeBright: { value: new THREE.Vector3(...themeState.accentBrightNorm) },
   iShocks: { value: shocks },
   iShockFibers: { value: null },
   iBHPos: { value: new THREE.Vector2() },
@@ -166,6 +170,9 @@ uniform float iHold;
 uniform float iGlitch;
 uniform vec3 iGlitchColor;
 uniform float iGlitchColorAmt;
+uniform vec3 iThemeDeep;
+uniform vec3 iThemeAccent;
+uniform vec3 iThemeBright;
 uniform vec2 iBHPos;
 uniform float iBHStrength;
 uniform vec2 iBHVel;
@@ -215,52 +222,51 @@ vec3 shade(vec2 uv) {
         pow(gray, 3.0) + 0.001
     ));
 
-    // Dark gravitational liquid wake shading
-    vec3 color = vec3(0.18) * (1.0 - abs(normal.z));
+    // Dark gravitational liquid wake shading — strictly single active hue blended with black
+    vec3 color = iThemeDeep * 0.40 * (1.0 - abs(normal.z));
 
     const vec3 dir = vec3(0.0, 0.4472136, 0.8944272);
     float ndotl = dot(normal, dir);
 
     float specular = pow(ndotl * 0.5 + 0.5, 22.0);
-    color += vec3(0.32) * smoothstep(0.35, 1.0, specular);
+    color += mix(iThemeAccent, vec3(0.92), 0.35) * 0.28 * smoothstep(0.35, 1.0, specular);
 
-    float rainbowThreshold = mix(0.12, 0.85, iHold);
-    float rainbowPhase = ndotl * 4.0 - clampedUv.y * 3.0 - 3.0 + iTime * 2.0;
-    vec3 tint = 0.5 + 0.5 * cos(vec3(1.0, 2.0, 3.0) + rainbowPhase);
-    color += tint * smoothstep(rainbowThreshold, 0.0, gray) * 0.42;
+    float sheenThreshold = mix(0.12, 0.85, iHold);
+    float sheenPhase = ndotl * 3.2 - clampedUv.y * 2.4 + iTime * 1.4;
+    float sheenWave = 0.55 + 0.45 * sin(sheenPhase);
+    color += iThemeDeep * sheenWave * smoothstep(sheenThreshold, 0.0, gray) * 0.44;
 
     vec2 invDitherSize = 1.0 / vec2(textureSize(iChannel1, 0));
     vec2 ditherUV = gl_FragCoord.xy * invDitherSize;
     float dither = texture(iChannel1, ditherUV).r;
 
-    // Cursor-responsive low-glare obsidian & muted dark-algae gradient
+    // Cursor-responsive obsidian gradient deeply blended with black
     vec2 bgCenter = mix(vec2(0.5), iCursorNorm, 0.28);
     float aspect = iResolution.x / max(iResolution.y, 1.0);
     vec2 centeredBg = (clampedUv - bgCenter) * vec2(aspect, 1.0);
-    float bgFrom = mix(1.45, 0.55, iHold);
-    float bgTo   = mix(-0.45, -1.35, iHold);
+    float bgFrom = mix(1.18, 0.48, iHold);
+    float bgTo   = mix(-0.20, -1.05, iHold);
     float bgGrad = smoothstep(bgFrom, bgTo, length(centeredBg));
-    vec3 baseTint = vec3(0.76, 0.90, 0.80);
-    vec3 background = baseTint * bgGrad * mix(0.26, 0.09, iHold) + vec3(0.025, 0.038, 0.030);
+    vec3 background = iThemeDeep * bgGrad * mix(0.38, 0.12, iHold) + iThemeDeep * mix(0.042, 0.015, iHold);
 
     // Subtle responsive spotlight around cursor position
     vec2 curDelta = (clampedUv - iCursorNorm) * vec2(aspect, 1.0);
     float curGlow = exp(-dot(curDelta, curDelta) * 5.2);
-    background += mix(vec3(0.055, 0.082, 0.064), vec3(0.036, 0.054, 0.042), iHold) * curGlow;
+    background += iThemeDeep * mix(0.24, 0.09, iHold) * curGlow;
 
     // Delicate warped spacetime grain / starfield dust responsive to cursor lensing
     float dust = starField(clampedUv * vec2(aspect, 1.0) * 18.0 + (iCursorNorm - 0.5) * 0.4);
     dust += starField(clampedUv * vec2(aspect, 1.0) * 32.0 - (iCursorNorm - 0.5) * 0.25) * 0.65;
-    background += vec3(dust) * mix(0.24, 0.34, iHold);
+    background += vec3(dust) * mix(0.20, 0.28, iHold);
 
     // Faint editorial spacetime contours that bend dramatically near the black hole
     vec2 gridP = clampedUv * vec2(aspect, 1.0) * 14.0;
     vec2 gridF = abs(fract(gridP - 0.5) - 0.5) / max(fwidth(gridP), 0.001);
     float line = 1.0 - min(min(gridF.x, gridF.y), 1.0);
-    background += vec3(line) * mix(0.045, 0.06, iHold) * (0.35 + curGlow * 1.4);
+    background += mix(vec3(0.9), iThemeAccent, 0.45) * line * mix(0.045, 0.06, iHold) * (0.35 + curGlow * 1.4);
 
-    background -= dither * 0.065;
-    color -= dither * 0.085;
+    background = max(background - dither * 0.025, vec3(0.0));
+    color = max(color - dither * 0.045, vec3(0.0));
 
     return mix(background, clamp(color, 0.0, 1.0), smoothstep(0.03, 0.24, gray) * (0.45 + 0.55 * iBHStrength));
 }
@@ -311,15 +317,15 @@ void main() {
         // Subtle warped concentric gravitational wave rings rippling inward
         float ripple = sin(r * 58.0 + iBHSpin * 2.1) * 0.5 + 0.5;
         ripple = pow(ripple, 5.0) * smoothstep(rs * 6.5, rs * 1.25, r) * smoothstep(rs * 0.95, rs * 1.65, r);
-        outCol += vec3(0.20, 0.34, 0.25) * ripple * iBHStrength * 0.30;
+        outCol += iThemeAccent * ripple * iBHStrength * 0.26;
 
-        // Relativistic photon ring & faint chromatic Doppler shimmer kissing the event horizon
+        // Relativistic photon ring & monochromatic shimmer kissing the event horizon
         float ringDist = (r - rs * 1.15) / max(rs * 0.22, 0.004);
         float photonRing = exp(-ringDist * ringDist) * iBHStrength;
         float doppler = 0.72 + 0.38 * dot(rDir, normalize(iBHVel + vec2(1e-4, 0.0))) * clamp(length(iBHVel) * 0.8, 0.0, 1.0);
         float accretionBand = smoothstep(rs * 0.98, rs * 1.32, r) * (1.0 - smoothstep(rs * 1.4, rs * 3.1, r));
-        vec3 spectral = 0.78 + 0.22 * cos(vec3(0.0, 0.85, 1.9) + angle * 2.0 - iBHSpin * 0.9);
-        outCol += spectral * (photonRing * (0.58 + filaments * 0.35) + accretionBand * smoothstep(0.45, 0.92, filaments) * 0.32) * doppler * iBHStrength;
+        vec3 spectral = mix(iThemeAccent * 0.95, mix(iThemeBright, vec3(0.95), 0.45), 0.5 + 0.35 * cos(angle * 2.0 - iBHSpin * 0.9));
+        outCol += spectral * (photonRing * (0.55 + filaments * 0.35) + accretionBand * smoothstep(0.45, 0.92, filaments) * 0.32) * doppler * iBHStrength;
 
         // Pure pitch-black Event Horizon Core
         float horizon = smoothstep(rs * 1.05, rs * 0.86, r) * smoothstep(0.015, 0.14, iBHStrength);
@@ -733,6 +739,26 @@ function tick() {
   const dpr = getPixelRatio()
   displayUniforms.iTime.value = elapsed
   displayUniforms.iMouse.value.z = isMouseMoving ? 1 : 0
+  displayUniforms.iThemeDeep.value.set(
+    themeState.deepNorm[0],
+    themeState.deepNorm[1],
+    themeState.deepNorm[2],
+  )
+  displayUniforms.iThemeAccent.value.set(
+    themeState.accentNorm[0],
+    themeState.accentNorm[1],
+    themeState.accentNorm[2],
+  )
+  displayUniforms.iThemeBright.value.set(
+    themeState.accentBrightNorm[0],
+    themeState.accentBrightNorm[1],
+    themeState.accentBrightNorm[2],
+  )
+  displayUniforms.iGlitchColor.value.set(
+    themeState.deepNorm[0] * 0.45,
+    themeState.deepNorm[1] * 0.45,
+    themeState.deepNorm[2] * 0.45,
+  )
 
   // Sync shared black hole state strictly so WebGL background, DOM pull, and foreground void match 1:1
   const bhX = blackHoleState.x * dpr
