@@ -31,7 +31,7 @@ function go(href) {
 <template>
   <header
     id="main-header"
-    class="fixed top-0 left-0 right-0 z-[9600] border-b border-[rgba(var(--theme-accent-rgb),0.08)] bg-black/55 backdrop-blur-md no-bh"
+    class="fixed top-0 left-0 right-0 z-[9600] border-b border-[rgba(var(--theme-accent-rgb),0.08)] bg-black/45 backdrop-blur-md no-bh"
     :data-mode="mode"
   >
     <div
@@ -68,7 +68,7 @@ function go(href) {
       </nav>
 
       <div class="flex items-center gap-2.5 shrink-0">
-        <span class="hidden custom-desktop:inline-block font-secondary text-[11px] text-[var(--theme-accent)]">
+        <span class="hidden custom-desktop:inline-block font-secondary text-[11px] text-[var(--theme-label)]">
           {{ scrollPercent }}%
         </span>
         <a :href="`mailto:${brand.email}`" class="ui-btn !py-2 !px-3.5 !text-[12px]">

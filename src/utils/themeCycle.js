@@ -1,65 +1,75 @@
 import gsap from 'gsap'
 
 /**
- * Sequential 5-color palette blended heavily with black (#000000).
- * Starts on Olive Green, holds each hue for ~2.5s, then smoothly transitions
- * through the 5 single colors one by one without displaying multiple hues at once.
+ * Sequential 5-color palette blended with obsidian black (#000000).
+ * Starts on Olive Green, holds each color for a calm 8s duration, then
+ * smoothly transitions across the 5 hues one at a time without overlap.
  */
 export const THEME_PALETTES = [
   {
     name: 'olive-green',
-    deep: [88, 102, 34],
-    surface: [12, 14, 5],
-    accent: [142, 156, 84],
-    accentBright: [178, 190, 124],
-    muted: [164, 169, 144],
-    bodySoft: [202, 207, 186],
+    glow: [178, 198, 96],
+    deep: [82, 96, 32],
+    surface: [11, 13, 5],
+    accent: [128, 144, 66],
+    label: [148, 164, 84],
+    accentBright: [174, 188, 114],
+    muted: [162, 168, 140],
+    bodySoft: [204, 210, 186],
     white: [239, 241, 232],
   },
   {
     name: 'muted-steel-blue',
-    deep: [54, 84, 118],
-    surface: [8, 13, 19],
-    accent: [116, 146, 178],
-    accentBright: [156, 182, 209],
-    muted: [152, 164, 177],
-    bodySoft: [194, 204, 214],
+    glow: [132, 174, 218],
+    deep: [52, 82, 116],
+    surface: [7, 11, 17],
+    accent: [106, 138, 172],
+    label: [126, 158, 190],
+    accentBright: [158, 184, 212],
+    muted: [152, 164, 178],
+    bodySoft: [194, 204, 216],
     white: [235, 239, 244],
   },
   {
     name: 'warm-copper-bronze',
-    deep: [136, 72, 36],
-    surface: [20, 11, 6],
-    accent: [188, 124, 80],
-    accentBright: [214, 158, 118],
-    muted: [178, 160, 148],
+    glow: [222, 146, 94],
+    deep: [128, 66, 32],
+    surface: [18, 10, 5],
+    accent: [178, 112, 68],
+    label: [196, 132, 88],
+    accentBright: [214, 156, 116],
+    muted: [176, 158, 146],
     bodySoft: [214, 200, 190],
-    white: [244, 238, 233],
+    white: [243, 237, 232],
   },
   {
     name: 'deep-wine-burgundy',
-    deep: [116, 26, 46],
-    surface: [19, 5, 8],
-    accent: [194, 104, 122],
-    accentBright: [216, 138, 154],
-    muted: [176, 154, 159],
+    glow: [204, 82, 108],
+    deep: [112, 26, 46],
+    surface: [16, 4, 7],
+    accent: [166, 58, 82],
+    label: [194, 104, 124],
+    accentBright: [208, 128, 144],
+    muted: [174, 152, 158],
     bodySoft: [212, 194, 198],
-    white: [243, 236, 238],
+    white: [243, 235, 237],
   },
   {
     name: 'still-violet',
-    deep: [80, 62, 118],
-    surface: [13, 10, 19],
-    accent: [148, 133, 184],
-    accentBright: [181, 169, 212],
-    muted: [164, 158, 180],
-    bodySoft: [202, 197, 215],
+    glow: [164, 144, 216],
+    deep: [76, 58, 116],
+    surface: [11, 9, 18],
+    accent: [134, 120, 172],
+    label: [156, 142, 192],
+    accentBright: [180, 168, 212],
+    muted: [162, 156, 178],
+    bodySoft: [202, 198, 216],
     white: [239, 237, 245],
   },
 ]
 
-const HOLD_SECONDS = 2.5
-const TRANSITION_SECONDS = 1.5
+const HOLD_SECONDS = 8.0
+const TRANSITION_SECONDS = 2.0
 const STEP_SECONDS = HOLD_SECONDS + TRANSITION_SECONDS
 
 const first = THEME_PALETTES[0]
@@ -69,13 +79,16 @@ export const themeState = {
   nextIndex: 1,
   blend: 0,
   name: first.name,
+  glow: [...first.glow],
   deep: [...first.deep],
   surface: [...first.surface],
   accent: [...first.accent],
+  label: [...first.label],
   accentBright: [...first.accentBright],
   muted: [...first.muted],
   bodySoft: [...first.bodySoft],
   white: [...first.white],
+  glowNorm: first.glow.map((c) => c / 255),
   deepNorm: first.deep.map((c) => c / 255),
   accentNorm: first.accent.map((c) => c / 255),
   accentBrightNorm: first.accentBright.map((c) => c / 255),
@@ -89,10 +102,10 @@ function lerpChannel(a, b, t) {
   return Math.round(a + (b - a) * t)
 }
 
-function lerpRgb(out, a, b, t, scale = 1) {
-  out[0] = Math.round(lerpChannel(a[0], b[0], t) * scale)
-  out[1] = Math.round(lerpChannel(a[1], b[1], t) * scale)
-  out[2] = Math.round(lerpChannel(a[2], b[2], t) * scale)
+function lerpRgb(out, a, b, t) {
+  out[0] = lerpChannel(a[0], b[0], t)
+  out[1] = lerpChannel(a[1], b[1], t)
+  out[2] = lerpChannel(a[2], b[2], t)
 }
 
 function rgbStr(rgb) {
@@ -117,6 +130,7 @@ function applyCssVars() {
   style.setProperty('--theme-surface-rgb', rgbStr(themeState.surface))
   style.setProperty('--theme-accent', cssRgb(themeState.accent))
   style.setProperty('--theme-accent-rgb', rgbStr(themeState.accent))
+  style.setProperty('--theme-label', cssRgb(themeState.label))
   style.setProperty('--theme-accent-bright', cssRgb(themeState.accentBright))
   style.setProperty('--theme-accent-bright-rgb', rgbStr(themeState.accentBright))
   style.setProperty('--theme-muted', cssRgb(themeState.muted))
@@ -129,13 +143,16 @@ function setFromPalette(p) {
   themeState.blend = 0
   themeState.name = p.name
   for (let i = 0; i < 3; i++) {
+    themeState.glow[i] = p.glow[i]
     themeState.deep[i] = p.deep[i]
     themeState.surface[i] = p.surface[i]
     themeState.accent[i] = p.accent[i]
+    themeState.label[i] = p.label[i]
     themeState.accentBright[i] = p.accentBright[i]
     themeState.muted[i] = p.muted[i]
     themeState.bodySoft[i] = p.bodySoft[i]
     themeState.white[i] = p.white[i]
+    themeState.glowNorm[i] = p.glow[i] / 255
     themeState.deepNorm[i] = p.deep[i] / 255
     themeState.accentNorm[i] = p.accent[i] / 255
     themeState.accentBrightNorm[i] = p.accentBright[i] / 255
@@ -160,8 +177,6 @@ function tick() {
     const rawT = Math.min(1, Math.max(0, (localTime - HOLD_SECONDS) / TRANSITION_SECONDS))
     // Smooth cosine ease-in-out so hue morphs organically without abrupt jumps
     const ease = 0.5 - 0.5 * Math.cos(Math.PI * rawT)
-    // Subtle deeper black blend at transition midpoint keeps adjacent hues clean and dark
-    const blackBreath = 1 - 0.2 * Math.sin(Math.PI * ease)
 
     const from = THEME_PALETTES[idx]
     const to = THEME_PALETTES[nextIdx]
@@ -169,19 +184,20 @@ function tick() {
     themeState.blend = ease
     themeState.name = ease < 0.5 ? from.name : to.name
 
-    lerpRgb(themeState.deep, from.deep, to.deep, ease, blackBreath)
-    lerpRgb(themeState.surface, from.surface, to.surface, ease, blackBreath)
+    lerpRgb(themeState.glow, from.glow, to.glow, ease)
+    lerpRgb(themeState.deep, from.deep, to.deep, ease)
+    lerpRgb(themeState.surface, from.surface, to.surface, ease)
     lerpRgb(themeState.accent, from.accent, to.accent, ease)
+    lerpRgb(themeState.label, from.label, to.label, ease)
     lerpRgb(themeState.accentBright, from.accentBright, to.accentBright, ease)
     lerpRgb(themeState.muted, from.muted, to.muted, ease)
     lerpRgb(themeState.bodySoft, from.bodySoft, to.bodySoft, ease)
     lerpRgb(themeState.white, from.white, to.white, ease)
 
     for (let i = 0; i < 3; i++) {
-      themeState.deepNorm[i] =
-        ((from.deep[i] + (to.deep[i] - from.deep[i]) * ease) / 255) * blackBreath
-      themeState.accentNorm[i] =
-        (from.accent[i] + (to.accent[i] - from.accent[i]) * ease) / 255
+      themeState.glowNorm[i] = (from.glow[i] + (to.glow[i] - from.glow[i]) * ease) / 255
+      themeState.deepNorm[i] = (from.deep[i] + (to.deep[i] - from.deep[i]) * ease) / 255
+      themeState.accentNorm[i] = (from.accent[i] + (to.accent[i] - from.accent[i]) * ease) / 255
       themeState.accentBrightNorm[i] =
         (from.accentBright[i] + (to.accentBright[i] - from.accentBright[i]) * ease) / 255
     }

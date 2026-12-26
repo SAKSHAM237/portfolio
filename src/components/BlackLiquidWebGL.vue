@@ -78,6 +78,7 @@ const displayUniforms = {
   iGlitch: { value: 0 },
   iGlitchColor: { value: new THREE.Vector3(0.15, 0.18, 0.06) },
   iGlitchColorAmt: { value: 0.6 },
+  iThemeGlow: { value: new THREE.Vector3(...themeState.glowNorm) },
   iThemeDeep: { value: new THREE.Vector3(...themeState.deepNorm) },
   iThemeAccent: { value: new THREE.Vector3(...themeState.accentNorm) },
   iThemeBright: { value: new THREE.Vector3(...themeState.accentBrightNorm) },
@@ -170,6 +171,7 @@ uniform float iHold;
 uniform float iGlitch;
 uniform vec3 iGlitchColor;
 uniform float iGlitchColorAmt;
+uniform vec3 iThemeGlow;
 uniform vec3 iThemeDeep;
 uniform vec3 iThemeAccent;
 uniform vec3 iThemeBright;
@@ -223,50 +225,50 @@ vec3 shade(vec2 uv) {
     ));
 
     // Dark gravitational liquid wake shading — strictly single active hue blended with black
-    vec3 color = iThemeDeep * 0.40 * (1.0 - abs(normal.z));
+    vec3 color = iThemeGlow * 0.24 * (1.0 - abs(normal.z));
 
     const vec3 dir = vec3(0.0, 0.4472136, 0.8944272);
     float ndotl = dot(normal, dir);
 
     float specular = pow(ndotl * 0.5 + 0.5, 22.0);
-    color += mix(iThemeAccent, vec3(0.92), 0.35) * 0.28 * smoothstep(0.35, 1.0, specular);
+    color += mix(iThemeAccent, vec3(0.95), 0.38) * 0.32 * smoothstep(0.35, 1.0, specular);
 
     float sheenThreshold = mix(0.12, 0.85, iHold);
     float sheenPhase = ndotl * 3.2 - clampedUv.y * 2.4 + iTime * 1.4;
     float sheenWave = 0.55 + 0.45 * sin(sheenPhase);
-    color += iThemeDeep * sheenWave * smoothstep(sheenThreshold, 0.0, gray) * 0.44;
+    color += iThemeGlow * sheenWave * smoothstep(sheenThreshold, 0.0, gray) * 0.36;
 
     vec2 invDitherSize = 1.0 / vec2(textureSize(iChannel1, 0));
     vec2 ditherUV = gl_FragCoord.xy * invDitherSize;
     float dither = texture(iChannel1, ditherUV).r;
 
-    // Cursor-responsive obsidian gradient deeply blended with black
+    // Cursor-responsive obsidian gradient matching the original broad black + color blending
     vec2 bgCenter = mix(vec2(0.5), iCursorNorm, 0.28);
     float aspect = iResolution.x / max(iResolution.y, 1.0);
     vec2 centeredBg = (clampedUv - bgCenter) * vec2(aspect, 1.0);
-    float bgFrom = mix(1.18, 0.48, iHold);
-    float bgTo   = mix(-0.20, -1.05, iHold);
+    float bgFrom = mix(1.45, 0.55, iHold);
+    float bgTo   = mix(-0.45, -1.35, iHold);
     float bgGrad = smoothstep(bgFrom, bgTo, length(centeredBg));
-    vec3 background = iThemeDeep * bgGrad * mix(0.38, 0.12, iHold) + iThemeDeep * mix(0.042, 0.015, iHold);
+    vec3 background = iThemeGlow * bgGrad * mix(0.28, 0.095, iHold) + iThemeGlow * mix(0.042, 0.014, iHold);
 
     // Subtle responsive spotlight around cursor position
     vec2 curDelta = (clampedUv - iCursorNorm) * vec2(aspect, 1.0);
     float curGlow = exp(-dot(curDelta, curDelta) * 5.2);
-    background += iThemeDeep * mix(0.24, 0.09, iHold) * curGlow;
+    background += iThemeGlow * mix(0.095, 0.045, iHold) * curGlow;
 
     // Delicate warped spacetime grain / starfield dust responsive to cursor lensing
     float dust = starField(clampedUv * vec2(aspect, 1.0) * 18.0 + (iCursorNorm - 0.5) * 0.4);
     dust += starField(clampedUv * vec2(aspect, 1.0) * 32.0 - (iCursorNorm - 0.5) * 0.25) * 0.65;
-    background += vec3(dust) * mix(0.20, 0.28, iHold);
+    background += vec3(dust) * mix(0.24, 0.34, iHold);
 
     // Faint editorial spacetime contours that bend dramatically near the black hole
     vec2 gridP = clampedUv * vec2(aspect, 1.0) * 14.0;
     vec2 gridF = abs(fract(gridP - 0.5) - 0.5) / max(fwidth(gridP), 0.001);
     float line = 1.0 - min(min(gridF.x, gridF.y), 1.0);
-    background += mix(vec3(0.9), iThemeAccent, 0.45) * line * mix(0.045, 0.06, iHold) * (0.35 + curGlow * 1.4);
+    background += mix(vec3(0.95), iThemeGlow, 0.4) * line * mix(0.045, 0.06, iHold) * (0.35 + curGlow * 1.4);
 
-    background = max(background - dither * 0.025, vec3(0.0));
-    color = max(color - dither * 0.045, vec3(0.0));
+    background = max(background - dither * 0.055, vec3(0.0));
+    color = max(color - dither * 0.075, vec3(0.0));
 
     return mix(background, clamp(color, 0.0, 1.0), smoothstep(0.03, 0.24, gray) * (0.45 + 0.55 * iBHStrength));
 }
@@ -739,6 +741,11 @@ function tick() {
   const dpr = getPixelRatio()
   displayUniforms.iTime.value = elapsed
   displayUniforms.iMouse.value.z = isMouseMoving ? 1 : 0
+  displayUniforms.iThemeGlow.value.set(
+    themeState.glowNorm[0],
+    themeState.glowNorm[1],
+    themeState.glowNorm[2],
+  )
   displayUniforms.iThemeDeep.value.set(
     themeState.deepNorm[0],
     themeState.deepNorm[1],

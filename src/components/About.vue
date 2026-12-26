@@ -25,7 +25,7 @@ defineProps({
             class="card-panel p-5 flex flex-col justify-between min-h-[168px]"
           >
             <div class="flex items-center justify-between mb-5">
-              <span class="bh-atom font-secondary text-[11px] text-[var(--theme-accent)]">
+              <span class="bh-atom font-secondary text-[11px] text-[var(--theme-label)]">
                 {{ cap.index }}
               </span>
               <span class="w-1.5 h-1.5 rounded-full bg-[rgba(var(--theme-accent-rgb),0.72)]"></span>

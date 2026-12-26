@@ -53,7 +53,7 @@ onUnmounted(() => {
         </div>
 
         <div class="flex items-center gap-3.5 shrink-0">
-          <div class="text-right font-secondary text-[10.5px] leading-[1.35] text-[var(--theme-accent)]">
+          <div class="text-right font-secondary text-[10.5px] leading-[1.35] text-[var(--theme-label)]">
             <span class="bh-atom">GHAZIABAD / NCR · </span>
             <span class="bh-atom">{{ coords }}</span>
           </div>
@@ -77,7 +77,7 @@ onUnmounted(() => {
           :key="group.title"
           class="card-panel p-5 flex flex-col"
         >
-          <h3 class="font-secondary text-[11.5px] font-medium tracking-[0.02em] text-[var(--theme-accent)] mb-4 pb-3 border-b border-[rgba(var(--theme-accent-rgb),0.08)]">
+          <h3 class="font-secondary text-[11.5px] font-medium tracking-[0.02em] text-[var(--theme-label)] mb-4 pb-3 border-b border-[rgba(var(--theme-accent-rgb),0.08)]">
             {{ group.title }}
           </h3>
           <ul class="flex flex-wrap gap-2">

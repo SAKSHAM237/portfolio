@@ -6,13 +6,13 @@
 
 @theme {
   --color-black: #000000;
-  --color-surface: #0c0e05;
-  --color-surface-elevated: #101307;
-  --color-white: #eff1e8;
-  --color-muted: #a4a990;
-  --color-algae: #8e9c54;
-  --color-algae-bright: #b2be7c;
-  --color-line: rgba(142, 156, 84, 0.08);
+  --color-surface: #090b04;
+  --color-surface-elevated: #0d1006;
+  --color-white: #eef0e6;
+  --color-muted: #9aa086;
+  --color-algae: #76843a;
+  --color-algae-bright: #a4b06c;
+  --color-line: rgba(118, 132, 58, 0.08);
   --font-display: "Space Grotesk", "MiSans VF", "Roboto", system-ui, sans-serif;
   --font-main: "MiSans VF", "Roboto", system-ui, sans-serif;
   --font-secondary: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -23,17 +23,18 @@
     --grid-margin: clamp(18px, 3.6vw, 48px);
     --content-max: 1280px;
 
-    /* Dynamic theme tokens (initial: Olive Green deeply blended with black) */
-    --theme-deep: #586622;
-    --theme-deep-rgb: 88, 102, 34;
-    --theme-surface: #0c0e05;
-    --theme-surface-rgb: 12, 14, 5;
-    --theme-accent: #8e9c54;
-    --theme-accent-rgb: 142, 156, 84;
-    --theme-accent-bright: #b2be7c;
-    --theme-accent-bright-rgb: 178, 190, 124;
-    --theme-muted: #a4a990;
-    --theme-body-soft: #cacfba;
+    /* Dynamic theme tokens (initial: Olive Green blended with black) */
+    --theme-deep: #526020;
+    --theme-deep-rgb: 82, 96, 32;
+    --theme-surface: #0b0d05;
+    --theme-surface-rgb: 11, 13, 5;
+    --theme-accent: #809042;
+    --theme-accent-rgb: 128, 144, 66;
+    --theme-label: #94a454;
+    --theme-accent-bright: #aebc72;
+    --theme-accent-bright-rgb: 174, 188, 114;
+    --theme-muted: #a2a88c;
+    --theme-body-soft: #ccd2ba;
     --theme-white: #eff1e8;
   }
 
@@ -44,8 +45,8 @@
       linear-gradient(rgb(0 0 0 / var(--webgl-hold)), rgb(0 0 0 / var(--webgl-hold))),
       radial-gradient(
         circle at 20% 10%,
-        rgba(var(--theme-deep-rgb), 0.14) 0%,
-        rgba(var(--theme-deep-rgb), 0.04) 40%,
+        rgba(var(--theme-deep-rgb), 0.24) 0%,
+        rgba(var(--theme-deep-rgb), 0.08) 42%,
         #000000 100%
       );
     color-scheme: dark;
@@ -137,7 +138,7 @@ html.is-holding * {
   line-height: 1.25;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--theme-accent);
+  color: var(--theme-label);
 }
 
 .ui-btn {

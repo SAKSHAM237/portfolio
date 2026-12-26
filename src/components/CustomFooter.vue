@@ -69,7 +69,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <footer id="contact" class="relative border-t border-[rgba(var(--theme-accent-rgb),0.08)] bg-black/85">
+  <footer id="contact" class="relative border-t border-[rgba(var(--theme-accent-rgb),0.08)] bg-black/75">
     <div class="section-shell py-20 custom-tab:py-24">
       <div class="grid grid-cols-1 custom-desktop:grid-cols-12 gap-10 items-end pb-14 border-b border-[rgba(var(--theme-accent-rgb),0.08)]">
         <div class="custom-desktop:col-span-8">
@@ -131,7 +131,7 @@ onUnmounted(() => {
           </button>
         </div>
 
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 font-secondary text-[11px] text-[var(--theme-accent)]">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 font-secondary text-[11px] text-[var(--theme-label)]">
           <span>{{ brand.location }} · {{ indiaTime }}</span>
           <span>© 2026 {{ brand.name }}</span>
         </div>

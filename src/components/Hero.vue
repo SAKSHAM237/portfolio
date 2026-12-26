@@ -55,7 +55,7 @@ onUnmounted(() => {
               <span class="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent)]"></span>
               {{ brand.status }}
             </span>
-            <span class="bh-atom font-secondary text-[11px] text-[var(--theme-accent)]">
+            <span class="bh-atom font-secondary text-[11px] text-[var(--theme-label)]">
               {{ brand.location }} · {{ indiaTime }}
             </span>
           </div>
@@ -129,7 +129,7 @@ onUnmounted(() => {
           <div class="bh-atom font-display text-[clamp(1.6rem,2.6vw,2.2rem)] font-medium tracking-[-0.035em] text-[var(--theme-white)] leading-none">
             {{ metric.value }}
           </div>
-          <div class="bh-atom font-secondary text-[11px] leading-[1.2] text-[var(--theme-accent)] whitespace-pre-line max-w-[14ch]">
+          <div class="bh-atom font-secondary text-[11px] leading-[1.2] text-[var(--theme-label)] whitespace-pre-line max-w-[14ch]">
             {{ metric.label }}
           </div>
         </div>

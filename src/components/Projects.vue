@@ -27,7 +27,7 @@ defineProps({
         >
           <div class="grid grid-cols-1 custom-desktop:grid-cols-12 gap-6 items-start">
             <div class="custom-desktop:col-span-4">
-              <div class="flex items-center gap-3 font-secondary text-[11px] text-[var(--theme-accent)] mb-3">
+              <div class="flex items-center gap-3 font-secondary text-[11px] text-[var(--theme-label)] mb-3">
                 <span class="bh-atom">{{ project.index }}</span>
                 <span class="bh-atom opacity-40">/</span>
                 <span class="bh-atom">{{ project.year }}</span>
@@ -38,7 +38,7 @@ defineProps({
               <h3 class="font-display font-medium text-[clamp(1.75rem,3vw,2.4rem)] tracking-[-0.04em] leading-[0.98] text-[var(--theme-white)]">
                 {{ project.name }}
               </h3>
-              <div class="bh-atom font-secondary text-[11px] text-[var(--theme-accent)] mt-2">
+              <div class="bh-atom font-secondary text-[11px] text-[var(--theme-label)] mt-2">
                 {{ project.signal }}
               </div>
             </div>
@@ -47,7 +47,7 @@ defineProps({
               <p class="text-[14.5px] leading-[1.58] text-[var(--theme-body-soft)]">
                 {{ project.summary }}
               </p>
-              <p v-if="project.scopeNote" class="mt-2 font-secondary text-[11px] leading-[1.45] text-[var(--theme-accent)]">
+              <p v-if="project.scopeNote" class="mt-2 font-secondary text-[11px] leading-[1.45] text-[var(--theme-label)]">
                 Note: {{ project.scopeNote }}
               </p>
               <ul class="mt-4 flex flex-wrap gap-1.5">
